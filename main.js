@@ -63,7 +63,6 @@
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
   var range = document.getElementById("finishRange");
-  var clock = document.getElementById("finishClock");
   var status = document.getElementById("finishStatus");
   var reset = document.getElementById("finishReset");
   var stage = document.getElementById("launchStage");
@@ -121,12 +120,8 @@
       range.setAttribute("aria-valuetext", labelFor(v));
     }
     if (range) range.style.setProperty("--countdown-progress", v + "%");
-    if (clock) {
-      var digits = "00:00:" + String(secondsLeft(v)).padStart(2, "0");
-      if (clock.textContent !== digits) clock.textContent = digits;
-    }
     if (status) {
-      var checkpoint = checkpointFor(v).title.toUpperCase();
+      var checkpoint = "T−" + String(secondsLeft(v)).padStart(2, "0") + " · " + checkpointFor(v).title.toUpperCase();
       if (status.textContent !== checkpoint) status.textContent = checkpoint;
     }
     if (processDetail) {
