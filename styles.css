@@ -700,3 +700,12 @@ body{overflow-x:clip}
   object-fit:cover;
   object-position:center top;
 }
+
+/* Homepage services: a deliberate 4 / 2 / 1 grid with aligned card links. */
+.seo-services .seo-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.seo-services .seo-card{min-width:0;height:100%;display:flex;flex-direction:column}
+.seo-services .seo-card span{margin-top:auto;padding-top:16px;overflow-wrap:anywhere}
+.proof-grid .badge-both-stores{font-size:.58rem;letter-spacing:.025em;padding:7px 8px;max-width:calc(100% - 12px);text-align:center}
+.proof-grid .status{overflow-wrap:anywhere}
+@media(max-width:1100px){.seo-services .seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.seo-services .seo-grid{grid-template-columns:minmax(0,1fr)}}
