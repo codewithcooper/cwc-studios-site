@@ -91,7 +91,7 @@
   function celebrate() {
     if (!burst || reduced) return;
     burst.innerHTML = "";
-    var colors = ["#0031fd", "#00d8c6", "#ff6b4a", "#ffb03a", "#ffffff"];
+    var colors = ["#6b93e8", "#2ec4b2", "#2456d6", "#ffffff", "#f26d54"];
     for (var i = 0; i < 36; i++) {
       var s = document.createElement("i");
       s.style.background = colors[i % colors.length];
