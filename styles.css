@@ -530,3 +530,16 @@ body{overflow-x:clip}
   .wrap{padding-left:32px;padding-right:32px}
   .hero-inner{padding-left:32px;padding-right:32px}
 }
+
+/* Tighten the About -> Ways to work together handoff only.
+   Keep the nameplate's reserved space inside the About section. */
+.section-about{padding-bottom:40px}
+.section-about + .seo-services{padding-top:48px}
+@media(max-width:1020px){
+  .section-about{padding-bottom:36px}
+  .section-about + .seo-services{padding-top:44px}
+}
+@media(max-width:760px){
+  .section-about{padding-bottom:32px}
+  .section-about + .seo-services{padding-top:40px}
+}
