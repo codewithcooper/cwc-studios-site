@@ -457,3 +457,20 @@ body{overflow-x:clip}
 .screen-coral,.device-coral .device-screen{background:linear-gradient(165deg,#17365c,#a95b31)}
 .device-teal .device-screen{background:linear-gradient(165deg,#102449,#17365c)}
 .status-live{color:#39c9a7} /* semantic live status, not brand accent */
+
+/* InSeason Dec 11 hero, assembled from the actual local lockup and duo photo.
+   The entire 16:9 photograph remains visible inside either portrait device. */
+.inseason-frame{display:block!important;position:relative;overflow:hidden;padding:0!important;background:#071426!important}
+.inseason-composite{position:relative;isolation:isolate;width:100%;aspect-ratio:9/19.5;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#18304b 0%,#071426 73%)}
+.inseason-composite::after{content:"";pointer-events:none;position:absolute;z-index:1;inset:53% 0 0;background:linear-gradient(180deg,transparent,#071426 94%)}
+.inseason-duo{position:absolute;top:31%;left:0;width:100%;height:51%;display:block;object-fit:contain;object-position:center center}
+.inseason-identity{position:absolute;z-index:2;top:8%;left:4%;right:4%;display:flex;flex-direction:column;align-items:center;gap:9px}
+.inseason-lockup{display:block;width:100%;height:auto;max-height:106px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
+.inseason-sport{display:inline-block;border:1px solid rgba(183,255,42,.48);border-radius:999px;padding:4px 11px;background:rgba(7,20,38,.85);color:#b7ff2a;font-family:Montserrat,system-ui,sans-serif;font-size:9px;font-weight:900;letter-spacing:.22em;line-height:1.4}
+.inseason-composite-proof{aspect-ratio:9/17.2}
+.inseason-composite-proof .inseason-identity{top:9%}
+.inseason-composite-proof .inseason-duo{top:30%;height:53%}
+.inseason-frame .phone-glare{z-index:3}
+.inseason-frame .device-badge{z-index:4}
+@media(max-width:760px){.inseason-identity{gap:7px}.inseason-sport{font-size:8px;letter-spacing:.16em;padding:3px 9px}}
+@media(prefers-reduced-motion:reduce){.inseason-lockup,.inseason-duo{animation:none!important;transform:none!important}}
