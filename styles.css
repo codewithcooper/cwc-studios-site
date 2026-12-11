@@ -949,3 +949,51 @@ body{overflow-x:clip}
   .proof-grid .proof-status-badge{max-width:100%;overflow-wrap:anywhere}
   #pricing.merged-pricing .offer-card .offer-tag{max-width:100%;overflow-wrap:anywhere}
 }
+
+/* Mobile navigation: opaque, layered dropdown anchored below the header. */
+@media (max-width:760px) {
+  .site-header{z-index:300}
+  .site-header.menu-open{background:#07172c;box-shadow:0 14px 30px rgba(0,0,0,.36)}
+  .site-header .header-inner{position:relative}
+  .site-header .nav-toggle{position:relative;z-index:302}
+  .site-header nav#mainNav{
+    position:absolute;inset:100% 0 auto;
+    display:block;max-height:calc(100dvh - 78px);overflow-y:auto;
+    background:#0a1935;backdrop-filter:none;
+    border-top:1px solid rgba(255,255,255,.15);
+    border-bottom:2px solid #f58b32;
+    box-shadow:0 24px 42px rgba(0,0,0,.55);
+    z-index:301;padding:18px 20px 26px;
+    visibility:hidden;opacity:0;pointer-events:none;
+    transform:translateY(-8px);
+    transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  }
+  .site-header nav#mainNav.open{
+    visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);
+  }
+  .site-header nav#mainNav ul{
+    display:flex;flex-direction:column;align-items:stretch;
+    gap:4px;max-width:460px;margin:0 auto;text-align:left;
+  }
+  .site-header nav#mainNav li{width:100%}
+  .site-header nav#mainNav a{
+    display:block;width:100%;padding:12px 14px;
+    font-size:1.05rem;line-height:1.4;color:#f5f8ff;
+    border-radius:10px;
+  }
+  .site-header nav#mainNav a:hover,.site-header nav#mainNav a:focus-visible{
+    background:#17365c;color:#fff;outline-offset:2px;
+  }
+  .site-header nav#mainNav a.nav-cta{
+    display:block;width:100%;margin-top:12px;
+    padding:15px 18px!important;text-align:center;
+    background:#f58b32;color:#07111f;border-radius:12px;
+    white-space:normal;box-shadow:none;
+  }
+  .site-header nav#mainNav a.nav-cta:hover,.site-header nav#mainNav a.nav-cta:focus-visible{
+    background:#ffae67;color:#07111f;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header nav#mainNav{transition:none}
+}
