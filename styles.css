@@ -427,7 +427,7 @@ body{overflow-x:clip}
 .launch-tower span{display:block;width:100%;height:1px;background:#abbad0;margin-top:21px;opacity:.5}
 .swing-arm{position:absolute;width:64px;height:10px;left:calc(50% - 57px);bottom:97px;background:#d5dce8;border:1px solid #fff;border-radius:2px;transform-origin:7px 50%;transform:rotate(calc(var(--release)*-80deg));transition:transform .22s ease-out;z-index:3;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .swing-arm span{position:absolute;left:7px;right:5px;top:3px;border-top:1px dashed #17365c}
-.lambda-rocket{position:absolute;left:50%;bottom:18px;transform:translate(-50%,calc(var(--lift)*-72px));font:900 86px/.95 Montserrat,system-ui,sans-serif;color:#f58b32;letter-spacing:-.09em;transition:transform .22s ease-out;z-index:2;text-shadow:0 0 18px rgba(245,139,50,.13)}
+.lambda-rocket{position:absolute;left:50%;bottom:18px;transform:translate(-50%,calc(var(--lift)*-260px));font:900 86px/.95 Montserrat,system-ui,sans-serif;color:#f58b32;letter-spacing:-.09em;z-index:2;text-shadow:0 0 18px rgba(245,139,50,.13)}
 .launch-flame{position:absolute;width:3px;height:calc(var(--lift)*30px);bottom:14px;left:50%;border-radius:3px;background:#f58b32;opacity:var(--lift);transition:height .22s ease-out}
 .launch-pad{position:absolute;left:calc(50% - 48px);bottom:12px;width:96px;height:5px;background:#6d8098;border-radius:8px}
 .launch-caption{position:absolute;bottom:10px;left:12px;color:#b4c0d0;font-size:.54rem;letter-spacing:.12em;max-width:120px;line-height:1.4}

@@ -95,7 +95,7 @@
     if (seconds >= 5) return { title: "Design", detail: "Review and approve the look and feel together." };
     if (seconds >= 3) return { title: "Build", detail: "Watch your app take shape through approved milestones." };
     if (seconds >= 1) return { title: "Test together", detail: "Review the app with Brian and work through fixes." };
-    return { title: "Liftoff", detail: "Launch and handoff, with your accounts and code." };
+    return { title: "Liftoff — swing arm clear", detail: "Launch and handoff, with your accounts and code." };
   }
   function labelFor(v) {
     return "T-00:00:" + String(secondsLeft(v)).padStart(2, "0") + " · " + checkpointFor(v).title;
@@ -131,8 +131,11 @@
     if (stage) {
       // Detach gradually over the last two real seconds.
       stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 80) / 20)).toFixed(4));
-      // The orange lambda rises smoothly during the final second.
-      stage.style.setProperty("--lift", Math.max(0, Math.min(1, (v - 90) / 10)).toFixed(4));
+      // Accelerate through the final second; by T-00 the A is above
+      // the clipped launch window. Scrubbing backwards returns it to the pad.
+      // Reduced-motion users see the static rocket without a fly-off.
+      var liftoffProgress = Math.max(0, Math.min(1, (v - 90) / 10));
+      stage.style.setProperty("--lift", (reduced ? 0 : Math.pow(liftoffProgress, 3)).toFixed(4));
       var caption = stage.querySelector(".launch-caption");
       if (caption) caption.textContent = v >= 100 ? "CLEAR / LIFTOFF" :
         v >= 90 ? "SWING ARM / CLEARING" : "SWING ARM / READY";
@@ -192,9 +195,9 @@
       stopSmoke();
       var selected = Number(range.value);
       if (selected >= 100) {
-        // A deliberate drag to the end starts the remaining real-time countdown.
-        if (reduced) setFinish(100);
-        else startCountdown(Math.min(99.999, before));
+        // A manual scrub to T-00 completes liftoff immediately; Reset or
+        // dragging backwards brings the rocket back onto the pad.
+        finishLaunch();
       } else setFinish(selected);
     });
   }
