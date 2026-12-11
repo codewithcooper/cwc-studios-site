@@ -63,8 +63,7 @@
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
   var range = document.getElementById("finishRange");
-  var fill = document.getElementById("finishFill");
-  var dot = document.getElementById("finishDot");
+  var clock = document.getElementById("finishClock");
   var status = document.getElementById("finishStatus");
   var reset = document.getElementById("finishReset");
   var stage = document.getElementById("launchStage");
@@ -100,8 +99,7 @@
     return { title: "Liftoff", detail: "Launch and handoff, with your accounts and code." };
   }
   function labelFor(v) {
-    var clock = "T-00:" + String(secondsLeft(v)).padStart(2, "0");
-    return clock + " · " + checkpointFor(v).title;
+    return "T-00:00:" + String(secondsLeft(v)).padStart(2, "0") + " · " + checkpointFor(v).title;
   }
   function stopSmoke() {
     if (smokeTimer !== null) { clearTimeout(smokeTimer); smokeTimer = null; }
@@ -122,11 +120,14 @@
       range.value = String(v);
       range.setAttribute("aria-valuetext", labelFor(v));
     }
-    if (fill) fill.style.width = v + "%";
-    if (dot) dot.style.left = v + "%";
+    if (range) range.style.setProperty("--countdown-progress", v + "%");
+    if (clock) {
+      var digits = "00:00:" + String(secondsLeft(v)).padStart(2, "0");
+      if (clock.textContent !== digits) clock.textContent = digits;
+    }
     if (status) {
-      var label = labelFor(v);
-      if (status.textContent !== label) status.textContent = label;
+      var checkpoint = checkpointFor(v).title.toUpperCase();
+      if (status.textContent !== checkpoint) status.textContent = checkpoint;
     }
     if (processDetail) {
       var detail = checkpointFor(v).detail;

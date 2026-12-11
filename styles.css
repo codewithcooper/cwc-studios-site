@@ -602,3 +602,63 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .hero-visual .phone-dawn{animation:none!important;transform:rotate(7deg)}
 }
+
+/* Mission control countdown: one native, draggable rail instead of a second progress bar. */
+.finish-widget.countdown-widget{
+  background:linear-gradient(160deg,rgba(7,20,39,.98),rgba(8,27,49,.95));
+  border:1px solid rgba(245,139,50,.34);border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(122,155,191,.12),0 22px 58px rgba(0,0,0,.32);
+  isolation:isolate;
+}
+.countdown-widget::before{content:"";pointer-events:none;position:absolute;inset:0;opacity:.34;
+  background-image:linear-gradient(rgba(123,157,191,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(123,157,191,.12) 1px,transparent 1px);
+  background-size:24px 24px;mask-image:linear-gradient(to bottom,#000,transparent 85%);z-index:-1}
+.countdown-widget .finish-head{align-items:center;flex-direction:row;justify-content:space-between;gap:9px}
+.countdown-widget .finish-head label,.mission-indicator,.mission-step-key,.mission-clock-unit{
+  font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:.16em}
+.countdown-widget .finish-head label{font-size:.7rem;color:#dce7f6}
+.mission-indicator{display:inline-flex;align-items:center;gap:7px;font-size:.51rem;white-space:nowrap;color:#a6bdd0}
+.mission-led{display:block;width:6px;height:6px;border-radius:50%;background:#f58b32;box-shadow:0 0 9px rgba(245,139,50,.65)}
+.mission-clock{margin:13px 0 10px;padding:14px 10px 12px;display:flex;align-items:baseline;justify-content:center;gap:3px;position:relative;
+  border:1px solid rgba(245,139,50,.26);border-radius:8px;background:rgba(3,10,20,.86);
+  box-shadow:inset 0 2px 14px rgba(0,0,0,.4);overflow:hidden}
+.mission-clock::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,.12) 4px);opacity:.45}
+.mission-clock-prefix,.mission-digits{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.055em;
+  color:#ffac55;text-shadow:0 0 15px rgba(245,139,50,.24)}
+.mission-clock-prefix{font-size:clamp(1.35rem,4vw,2.15rem)}
+.mission-digits{font-size:clamp(2.05rem,6vw,3.6rem);white-space:nowrap}
+.mission-clock-unit{position:absolute;bottom:5px;right:10px;font-size:.42rem;color:#997c60}
+.mission-step{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+.mission-step-key{font-size:.53rem;color:#9cb0c6}
+.countdown-widget .mission-step .finish-status{font-size:.92rem;font-weight:800;letter-spacing:.045em;color:#ffb26f}
+.countdown-widget .countdown-help{margin:6px 0}
+.countdown-widget .countdown-process-detail{margin-bottom:10px}
+.countdown-widget .mission-slider{position:relative;margin:10px 0 0}
+.countdown-widget .mission-slider input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:27px;
+  margin:0;padding:0;border:0;outline-offset:4px;background:transparent;touch-action:pan-y;cursor:pointer}
+.countdown-widget .mission-slider input[type=range]::-webkit-slider-runnable-track{
+  height:8px;border:1px solid rgba(196,210,227,.28);border-radius:3px;
+  background:linear-gradient(90deg,#f58b32 0%,#f58b32 var(--countdown-progress,0%),#304760 var(--countdown-progress,0%),#304760 100%);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.42)}
+.countdown-widget .mission-slider input[type=range]::-moz-range-track{
+  height:8px;border:1px solid rgba(196,210,227,.28);border-radius:3px;background:#304760}
+.countdown-widget .mission-slider input[type=range]::-moz-range-progress{height:8px;background:#f58b32;border-radius:3px}
+.countdown-widget .mission-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:19px;height:19px;margin-top:-6.5px;
+  border:3px solid #101e31;border-radius:3px;background:#ffb26f;box-shadow:0 0 0 1px #f58b32,0 0 12px rgba(245,139,50,.5)}
+.countdown-widget .mission-slider input[type=range]::-moz-range-thumb{width:15px;height:15px;
+  border:3px solid #101e31;border-radius:3px;background:#ffb26f;box-shadow:0 0 0 1px #f58b32,0 0 12px rgba(245,139,50,.5)}
+.countdown-widget .finish-scale{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:1px 0 0;font-size:.63rem;color:#afbdce;gap:0}
+.countdown-widget .finish-scale span{position:relative}
+.countdown-widget .finish-scale span::before{content:"";display:block;width:1px;height:7px;margin:0 auto 4px;background:#f58b32;opacity:.75}
+@media(max-width:760px){
+  .countdown-widget .finish-head{flex-direction:row}
+  .mission-digits{font-size:clamp(1.65rem,8.2vw,3rem)}
+  .mission-clock-prefix{font-size:clamp(1.15rem,5vw,1.85rem)}
+  .countdown-widget .finish-scale{font-size:.55rem}
+}
+@media(max-width:360px){
+  .mission-indicator{font-size:.43rem;letter-spacing:.08em}
+  .mission-digits{font-size:1.65rem}
+  .mission-clock{padding-inline:4px}
+  .countdown-widget .finish-scale{font-size:.49rem}
+}
