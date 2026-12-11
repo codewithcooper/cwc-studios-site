@@ -745,3 +745,19 @@ body{overflow-x:clip}
 .footer-wordmark{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:.035em}
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Floating apps are independent accessible links, not just decorative phones.
+   CSS scale adds a hover lift without overwriting JS-driven float transforms. */
+.hero-visual .hero-phone-link{display:block;pointer-events:auto;cursor:pointer;color:inherit;text-decoration:none;outline:none;
+  scale:1;transition:scale .25s ease,filter .25s ease}
+.hero-visual .hero-phone-link:hover,.hero-visual .hero-phone-link:focus-visible{
+  scale:1.035;filter:drop-shadow(0 12px 16px rgba(245,139,50,.26))}
+.hero-visual .hero-phone-link:focus-visible{outline:3px solid #ffb26f;outline-offset:4px}
+.hero-visual .phone-visit{position:absolute;right:14px;bottom:17px;z-index:6;
+  padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  background:rgba(7,17,31,.94);color:#fff;font:800 .72rem/1.1 Montserrat,system-ui,sans-serif;
+  box-shadow:0 6px 15px rgba(0,0,0,.28);opacity:0;translate:0 5px;
+  transition:opacity .2s ease,translate .2s ease;pointer-events:none}
+.hero-visual .hero-phone-link:hover .phone-visit,.hero-visual .hero-phone-link:focus-visible .phone-visit{opacity:1;translate:0 0}
+@media(hover:none){.hero-visual .phone-visit{opacity:1;translate:none;font-size:.62rem;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.hero-visual .hero-phone-link,.hero-visual .phone-visit{transition:none!important}}
