@@ -491,3 +491,51 @@ body{overflow-x:clip}
   .section-about .about-badge{right:0;max-width:min(100%,280px);padding:12px 16px;font-size:.9rem}
   .section-about .about-badge span{font-size:.78rem}
 }
+
+/* Ten-second liftoff sequence: restrained exhaust smoke at T-0 only. */
+.launch-smoke{
+  position:absolute;
+  left:50%;
+  bottom:6px;
+  width:min(180px,85%);
+  height:84px;
+  transform:translateX(-50%);
+  overflow:visible;
+  pointer-events:none;
+  z-index:4;
+  opacity:0;
+}
+.launch-smoke span{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:32px;
+  height:21px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(240,244,249,.75) 0%,rgba(182,194,210,.52) 42%,rgba(150,165,186,0) 75%);
+  filter:blur(3px);
+  opacity:0;
+  transform:translate(-50%,0) scale(.35);
+}
+.launch-smoke span:nth-child(1){--smoke-x:-53px;--smoke-y:-8px;--smoke-size:2.4;animation-delay:0s}
+.launch-smoke span:nth-child(2){--smoke-x:49px;--smoke-y:-6px;--smoke-size:2.1;animation-delay:.11s}
+.launch-smoke span:nth-child(3){--smoke-x:-30px;--smoke-y:-31px;--smoke-size:2.6;animation-delay:.22s}
+.launch-smoke span:nth-child(4){--smoke-x:36px;--smoke-y:-24px;--smoke-size:2.3;animation-delay:.31s}
+.launch-smoke span:nth-child(5){--smoke-x:-72px;--smoke-y:-15px;--smoke-size:2.7;animation-delay:.42s}
+.launch-smoke span:nth-child(6){--smoke-x:69px;--smoke-y:-16px;--smoke-size:2.5;animation-delay:.53s}
+.launch-stage.smoke-active .launch-smoke{opacity:1}
+.launch-stage.smoke-active .launch-smoke span{animation:launchExhaust 1.85s ease-out both}
+@keyframes launchExhaust{
+  0%{opacity:0;transform:translate(-50%,5px) scale(.35)}
+  15%{opacity:.9}
+  55%{opacity:.55}
+  100%{opacity:0;transform:translate(calc(-50% + var(--smoke-x)),var(--smoke-y)) scale(var(--smoke-size))}
+}
+@media(max-width:760px){
+  .launch-smoke{width:min(150px,80%);height:70px}
+  .launch-smoke span{width:27px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-smoke,.launch-stage.smoke-active .launch-smoke{display:none!important}
+  .launch-stage.smoke-active .launch-smoke span{animation:none!important}
+}

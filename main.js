@@ -69,54 +69,115 @@
   var go = document.getElementById("finishGo");
   var stage = document.getElementById("launchStage");
   var widget = document.getElementById("finishWidget");
-  var launchFrame = null;
-  function labelFor(v) {
-    if (v >= 100) return "T+00:00 · LIFTOFF";
-    if (v >= 90) return "T−00:10 · Swing arm releasing";
-    if (v >= 75) return "T−01:00 · Ignition checks";
-    if (v >= 50) return "T−03:00 · Final checks";
-    if (v >= 25) return "T−05:00 · Systems ready";
-    return "T−10:00 · On the pad";
+  var countdownTimer = null;
+  var smokeTimer = null;
+  var previousValue = range ? Number(range.value) : 0;
+
+  // Slider 0..100 maps to T-10..T-0. A running countdown changes
+  // the displayed second, progress, and swing arm on the same tick.
+  function secondsLeft(v) {
+    return Math.max(0, Math.ceil((100 - v) / 10));
   }
-  function setFinish(v) {
-    v = Math.max(0, Math.min(100, Math.round(v)));
-    if (range) { range.value = v; range.setAttribute("aria-valuetext", labelFor(v)); }
+  function labelFor(v) {
+    var seconds = secondsLeft(v);
+    if (seconds === 0) return "T-00:00 · LIFTOFF";
+    var clock = "T-00:" + String(seconds).padStart(2, "0");
+    var stageName = seconds <= 1 ? "Swing arm releasing" :
+      seconds <= 3 ? "Ignition checks" :
+      seconds <= 5 ? "Final checks" :
+      seconds <= 7 ? "Systems ready" : "On the pad";
+    return clock + " · " + stageName;
+  }
+  function stopSmoke() {
+    if (smokeTimer !== null) { clearTimeout(smokeTimer); smokeTimer = null; }
+    if (stage) stage.classList.remove("smoke-active");
+  }
+  function stopCountdown() {
+    if (countdownTimer !== null) { clearInterval(countdownTimer); countdownTimer = null; }
+  }
+  function setFinish(value) {
+    var v = Math.max(0, Math.min(100, Math.round(value)));
+    if (range) {
+      range.value = v;
+      range.setAttribute("aria-valuetext", labelFor(v));
+    }
     if (fill) fill.style.width = v + "%";
     if (dot) dot.style.left = v + "%";
     if (status) status.textContent = labelFor(v);
     if (stage) {
-      stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 82) / 18)).toFixed(3));
-      stage.style.setProperty("--lift", Math.max(0, Math.min(1, (v - 92) / 8)).toFixed(3));
+      // Release starts at T-2 and is clear before liftoff.
+      stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 80) / 20)).toFixed(3));
+      // The orange lambda lifts at exactly T-0.
+      stage.style.setProperty("--lift", v >= 100 ? "1" : "0");
       var caption = stage.querySelector(".launch-caption");
-      if (caption) caption.textContent = v >= 100 ? "CLEAR / LIFTOFF" : v >= 83 ? "SWING ARM / RELEASING" : "SWING ARM / READY";
+      if (caption) caption.textContent = v >= 100 ? "CLEAR / LIFTOFF" :
+        v >= 90 ? "SWING ARM / CLEARING" : "SWING ARM / READY";
     }
-    if (widget) widget.classList.toggle("is-launched", v >= 100);
-    if (go) go.textContent = v >= 100 ? "Start your own launch ↗" : "Complete countdown ↗";
+    if (widget) widget.classList.toggle("is-launched", v === 100);
+    if (go) go.textContent = countdownTimer !== null ? "Reset countdown ↺" :
+      v >= 100 ? "Replay countdown ↺" : "Complete countdown ↗";
+    previousValue = v;
+  }
+  function showLaunchSmoke() {
+    if (reduced || !stage) return;
+    stopSmoke();
+    // Restart the plumes for each launch without adding DOM particles.
+    void stage.offsetWidth;
+    stage.classList.add("smoke-active");
+    smokeTimer = setTimeout(function () {
+      stage.classList.remove("smoke-active");
+      smokeTimer = null;
+    }, 2600);
+  }
+  function launch() {
+    stopCountdown();
+    setFinish(100);
+    showLaunchSmoke();
+  }
+  function startCountdown(fromValue) {
+    stopCountdown();
+    stopSmoke();
+    var from = Math.max(0, Math.min(99, Math.round(fromValue)));
+    if (reduced) { setFinish(100); return; }
+    var initialSeconds = secondsLeft(from);
+    var started = Date.now();
+    setFinish(from);
+    function tick() {
+      // Anchor every tick to elapsed wall-clock seconds, not 100ms timers,
+      // so tabs that were briefly throttled never drift.
+      var elapsed = Math.floor((Date.now() - started) / 1000);
+      if (elapsed < 1) return;
+      var remaining = Math.max(0, initialSeconds - elapsed);
+      if (remaining === 0) { launch(); return; }
+      setFinish(100 - remaining * 10);
+    }
+    countdownTimer = setInterval(tick, 100);
+    if (go) go.textContent = "Reset countdown ↺";
   }
   if (range) {
-    setFinish(parseInt(range.value, 10) || 0);
+    setFinish(Number(range.value) || 0);
     range.addEventListener("input", function () {
-      if (launchFrame !== null) { cancelAnimationFrame(launchFrame); launchFrame = null; }
-      setFinish(parseInt(range.value, 10) || 0);
+      // Dragging or keyboard input always cancels a running countdown.
+      stopCountdown();
+      stopSmoke();
+      var selected = Number(range.value);
+      if (selected >= 100) {
+        // Scrubbing all the way to launch still observes real seconds
+        // from the preceding slider position (at least T-1).
+        if (reduced) setFinish(100);
+        else startCountdown(Math.min(99, previousValue));
+      } else setFinish(selected);
     });
   }
   if (go && range) {
     go.addEventListener("click", function () {
-      if (launchFrame !== null) { cancelAnimationFrame(launchFrame); launchFrame = null; }
-      if (parseInt(range.value, 10) >= 100) {
-        var contact = document.getElementById("contact");
-        if (contact) contact.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      if (countdownTimer !== null || Number(range.value) >= 100) {
+        stopCountdown();
+        stopSmoke();
+        setFinish(0);
         return;
       }
-      if (reduced) { setFinish(100); return; }
-      var from = parseInt(range.value, 10) || 0, start = null, dur = 1300;
-      function tick(ts) {
-        if (start === null) start = ts;
-        var progress = Math.min(1, (ts - start) / dur);
-        setFinish(from + (100 - from) * (1 - Math.pow(1 - progress, 3)));
-        launchFrame = progress < 1 ? requestAnimationFrame(tick) : null;
-      }
-      launchFrame = requestAnimationFrame(tick);
+      startCountdown(Number(range.value));
     });
   }
 
