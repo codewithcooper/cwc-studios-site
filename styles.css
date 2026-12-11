@@ -474,3 +474,20 @@ body{overflow-x:clip}
 .inseason-frame .device-badge{z-index:4}
 @media(max-width:760px){.inseason-identity{gap:7px}.inseason-sport{font-size:8px;letter-spacing:.16em;padding:3px 9px}}
 @media(prefers-reduced-motion:reduce){.inseason-lockup,.inseason-duo{animation:none!important;transform:none!important}}
+
+/* About photo nameplate: sit at the bottom of the image, below the face.
+   Reserve space for the plate in the grid so it never overlaps adjacent copy. */
+.section-about .about-photo-wrap{padding-bottom:62px;max-width:100%;min-width:0}
+.section-about .about-badge{
+  bottom:0;
+  right:0;
+  max-width:100%;
+  padding:13px 18px;
+  line-height:1.4;
+  overflow-wrap:break-word;
+}
+@media(max-width:760px){
+  .section-about .about-photo-wrap{padding-bottom:66px}
+  .section-about .about-badge{right:0;max-width:min(100%,280px);padding:12px 16px;font-size:.9rem}
+  .section-about .about-badge span{font-size:.78rem}
+}
