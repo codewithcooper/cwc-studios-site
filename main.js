@@ -74,6 +74,13 @@
   var previousValue = range ? Number(range.value) : 0;
   var autoCountdownHandled = false;
   var manualCountdownControl = false;
+  var replayReady = false;
+  function showReplayButton(ready) {
+    replayReady = ready;
+    if (!reset) return;
+    reset.textContent = ready ? "↻ Launch again" : "Reset";
+    reset.setAttribute("aria-label", ready ? "Launch the countdown again" : "Reset the countdown");
+  }
 
   // One second per ten slider units; the visual scene renders every frame.
   // Only the text is rounded up to whole T-minus seconds.
@@ -182,6 +189,7 @@
     setFinish(Number(range.value) || 0);
     range.addEventListener("input", function () {
       manualCountdownControl = true;
+      showReplayButton(false);
       // Mouse, touch and keyboard interaction can interrupt the moving scene.
       var before = previousValue;
       stopCountdown();
@@ -195,11 +203,19 @@
     });
   }
   if (reset && range) {
+    showReplayButton(false);
     reset.addEventListener("click", function () {
       manualCountdownControl = true;
-      stopCountdown();
-      stopSmoke();
-      setFinish(0);
+      if (replayReady) {
+        // Secondary action replays the rocket; the orange Launch still goes to contact.
+        showReplayButton(false);
+        startCountdown(0);
+      } else {
+        stopCountdown();
+        stopSmoke();
+        setFinish(0);
+        showReplayButton(true);
+      }
     });
   }
 
