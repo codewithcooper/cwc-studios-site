@@ -915,3 +915,44 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   #pricing.merged-pricing .offer-featured.reveal.is-visible{transform:none}
 }
+
+/* Swing Arm brand consistency: text badges, status labels and eyebrows.
+   Keep status wording intact; orange denotes status accent, not generic green. */
+:root{--sa-label-orange:#f58b32;--sa-label-navy:#17365c;--sa-label-ink:#07111f}
+.proof-grid .proof-status-badge,
+.proof-grid .proof-status-live{
+  color:#ffd2ad;
+  border-color:rgba(245,139,50,.53);
+  background:rgba(245,139,50,.13);
+}
+.proof-grid .proof-status-pilot{
+  color:#ffd2ad;
+  border-color:rgba(245,139,50,.53);
+  background:rgba(245,139,50,.13);
+}
+.proof-grid .status-live,.proof-grid .status-dev,
+.section-ink .status-live,.section-navy .status-live{color:#ffb87c}
+.section-about .about-badge{
+  background:linear-gradient(125deg,#0a1935,#17365c);
+  border:1px solid rgba(245,139,50,.66);
+  color:#fff;
+}
+.section-about .about-badge span{color:#ffe1c7}
+.eyebrow,.section-navy .eyebrow,.section-ink .eyebrow,
+.landing-hero .eyebrow,.hero .eyebrow,.section-contact .eyebrow{color:#ffb87c}
+:is(.section-paper,.section-light,.section-cream,.section-about,.section-how,.section-problem,.landing-pricing) .eyebrow,
+:is(.section-paper,.section-light,.section-cream,.section-about,.section-how,.section-problem,.landing-pricing) .eyebrow-dark,
+.seo-services .eyebrow{color:#17365c}
+.eyebrow-line,.eyebrow .eyebrow-line,.eyebrow-dark .eyebrow-line{background:#f58b32}
+#pricing.merged-pricing .offer-card .offer-tag{color:#8f3b06;background:#fff3e5;border-color:#ca7b3d}
+#pricing.merged-pricing .offer-featured .offer-tag{color:#07111f;background:#f58b32;border-color:#f58b32}
+.float-chip.chip-stuck{background:#fff;color:#0a1935;border:1px solid rgba(23,54,92,.2)}
+.float-chip.chip-live,.badge-shipped,.badge-teal{background:#f58b32;color:#07111f;border-color:transparent}
+.float-chip.chip-review,.badge-review{background:linear-gradient(120deg,#f58b32,#d96b1b);color:#07111f}
+.countdown-widget .mission-step-key{color:#d8e4f2}
+.countdown-widget .mission-step .finish-status{color:#ffb87c}
+.screen-badge:not(.badge-teal){border-color:rgba(245,139,50,.54)}
+@media(max-width:760px){
+  .proof-grid .proof-status-badge{max-width:100%;overflow-wrap:anywhere}
+  #pricing.merged-pricing .offer-card .offer-tag{max-width:100%;overflow-wrap:anywhere}
+}
