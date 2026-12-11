@@ -409,6 +409,7 @@
     var decorativeObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         entry.target.classList.toggle("motion-visible", entry.isIntersecting);
+        entry.target.classList.toggle("motion-offscreen", !entry.isIntersecting);
       });
     }, { rootMargin: "100px" });
     decorative.forEach(function (element) { decorativeObserver.observe(element); });

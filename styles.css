@@ -330,7 +330,7 @@ body{overflow-x:clip}
 .phone{will-change:transform}
 .phone-back{animation:phoneFloatBack 7.6s ease-in-out infinite;box-shadow:calc(var(--mx)*-16px) calc(32px + var(--my)*12px) 58px rgba(20,24,32,.28),inset 0 0 0 1px rgba(255,255,255,.14)}
 .phone-front{animation:phoneFloatFront 6.3s ease-in-out -2.4s infinite;box-shadow:calc(var(--mx)*-24px) calc(40px + var(--my)*16px) 74px rgba(20,24,32,.34),inset 0 0 0 1px rgba(255,255,255,.16)}
-.hero-visual.motion-live .phone{animation:none}
+/* Keep the three compositor-driven CSS float animations active; JavaScript may still adjust parallax layers. */
 @keyframes phoneFloatFront{0%,100%{transform:translate3d(8px,-17px,0) rotate(4.9deg) rotateY(-13deg) rotateX(4.5deg)}50%{transform:translate3d(-9px,16px,0) rotate(3.1deg) rotateY(-7.5deg) rotateX(1deg)}}
 @keyframes phoneFloatBack{0%,100%{transform:translate3d(-7px,15px,0) rotate(-7.6deg) rotateY(14.5deg) rotateX(1.5deg)}50%{transform:translate3d(9px,-19px,0) rotate(-5.4deg) rotateY(8.5deg) rotateX(5deg)}}
 .phone-screen{position:relative;overflow:hidden;padding:0;min-height:0;background:#101318}
@@ -1016,13 +1016,13 @@ body{overflow-x:clip}
   .launch-smoke span{filter:blur(1.5px)}
   .site-header.scrolled{backdrop-filter:none;background:rgba(8,20,38,.96)}
 }
-.hero-visual:not(.motion-visible) .phone-shot,
-.hero-visual:not(.motion-visible) .phone-glare,
-.hero-visual:not(.motion-visible) .float-chip,
-.hero-visual:not(.motion-visible) .phone,
-.marquee:not(.motion-visible) .marquee-track,
-.proof-grid:not(.motion-visible) .phone-glare,
-.proof-grid:not(.motion-visible) .device-progress span{animation-play-state:paused!important}
+.hero-visual.motion-offscreen .phone-shot,
+.hero-visual.motion-offscreen .phone-glare,
+.hero-visual.motion-offscreen .float-chip,
+.hero-visual.motion-offscreen .phone,
+.marquee.motion-offscreen .marquee-track,
+.proof-grid.motion-offscreen .phone-glare,
+.proof-grid.motion-offscreen .device-progress span{animation-play-state:paused!important}
 .hero-visual .phone,.float-chip,.price-card,.card,.proof-card{will-change:auto}
 .hero-visual.motion-visible .phone{will-change:transform}
 .launch-stage.smoke-active .launch-smoke span{will-change:transform,opacity}
@@ -1031,4 +1031,13 @@ body{overflow-x:clip}
   .scroll-progress,.how-fill{transition:none}
   .stuck-bar span{transition:none}
   .hero-visual .phone{will-change:auto}
+}
+
+/* Hero and ticker remain animated until confirmed fully offscreen.
+   The existing visibility observer adds motion-offscreen only after an intersection result. */
+.hero-visual .phone-front,.hero-visual .phone-back,.hero-visual .phone-dawn{animation-play-state:running}
+.hero-visual.motion-offscreen .phone-front,.hero-visual.motion-offscreen .phone-back,.hero-visual.motion-offscreen .phone-dawn{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual .phone-front,.hero-visual .phone-back,.hero-visual .phone-dawn{animation:none!important}
+  .marquee-track{animation:none!important}
 }
