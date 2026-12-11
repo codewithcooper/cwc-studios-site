@@ -346,7 +346,7 @@ body{overflow-x:clip}
 .chip-live{animation-duration:5.9s;animation-delay:-2.1s}
 .chip-review{animation-duration:6.8s;animation-delay:-4s}
 @keyframes chipBob{0%,100%{transform:translateY(7px) rotate(-1.1deg)}50%{transform:translateY(-13px) rotate(1.5deg)}}
-.device-cobalt .device-screen,.device-coral .device-screen{position:relative;overflow:hidden;padding:0;background:#101318}
+.device-cobalt .device-screen,.device-coral .device-screen,.device-teal .device-screen{position:relative;overflow:hidden;padding:0;background:#101318}
 .device-shot{display:block;width:100%;height:auto;aspect-ratio:9/17.2;object-fit:cover;object-position:top center}
 .device-badge{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);white-space:nowrap;margin:0}
 @media(max-width:640px){
@@ -360,3 +360,4 @@ body{overflow-x:clip}
   .phone-back{transform:rotate(-7deg) rotateY(12deg) rotateX(2deg)}
   .float-chip,.hero-blob{translate:none!important}
 }
+.device-teal .device-badge{background:rgba(8,16,22,.9)}
