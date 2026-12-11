@@ -662,3 +662,41 @@ body{overflow-x:clip}
   .mission-clock{padding-inline:4px}
   .countdown-widget .finish-scale{font-size:.49rem}
 }
+
+/* Uniform portfolio phone screens: all three cards use one viewport height.
+   Crop from the top (never stretch), keeping the InSeason hero in view. */
+.proof-grid .device-screen{
+  width:100%;
+  aspect-ratio:9/17.2;
+  height:auto;
+  min-height:0;
+  padding:0;
+  display:block;
+  overflow:hidden;
+}
+.proof-grid .device-screen > img.device-shot,
+.proof-grid .device-screen > img.inseason-mobile-shot{
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+  object-position:center top;
+}
+/* The floating hero phones share one screen proportion too; only their
+   outer width, layering and position differ at responsive breakpoints. */
+.hero-visual .phone-screen{
+  width:100%;
+  aspect-ratio:9/19.5;
+  height:auto;
+  min-height:0;
+}
+.hero-visual .phone-screen > img.phone-shot,
+.hero-visual .phone-screen > img.inseason-mobile-shot{
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+  object-position:center top;
+}
