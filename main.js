@@ -67,59 +67,56 @@
   var dot = document.getElementById("finishDot");
   var status = document.getElementById("finishStatus");
   var go = document.getElementById("finishGo");
-  var burst = document.getElementById("burst");
+  var stage = document.getElementById("launchStage");
+  var widget = document.getElementById("finishWidget");
+  var launchFrame = null;
   function labelFor(v) {
-    if (v >= 100) return "100% LIVE. Shipped.";
-    if (v >= 85) return v + "% and almost there";
-    if (v >= 55) return v + "% and stuck";
-    if (v >= 25) return v + "% prototype";
-    if (v > 0) return v + "% and just an idea";
-    return "0% and just an idea";
+    if (v >= 100) return "T+00:00 · LIFTOFF";
+    if (v >= 90) return "T−00:10 · Swing arm releasing";
+    if (v >= 75) return "T−01:00 · Ignition checks";
+    if (v >= 50) return "T−03:00 · Final checks";
+    if (v >= 25) return "T−05:00 · Systems ready";
+    return "T−10:00 · On the pad";
   }
   function setFinish(v) {
     v = Math.max(0, Math.min(100, Math.round(v)));
-    if (range) range.value = v;
+    if (range) { range.value = v; range.setAttribute("aria-valuetext", labelFor(v)); }
     if (fill) fill.style.width = v + "%";
     if (dot) dot.style.left = v + "%";
     if (status) status.textContent = labelFor(v);
-    if (go) go.textContent = v >= 100 ? "That is the job. Let us do yours" : "Take it to live";
+    if (stage) {
+      stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 82) / 18)).toFixed(3));
+      stage.style.setProperty("--lift", Math.max(0, Math.min(1, (v - 92) / 8)).toFixed(3));
+      var caption = stage.querySelector(".launch-caption");
+      if (caption) caption.textContent = v >= 100 ? "CLEAR / LIFTOFF" : v >= 83 ? "SWING ARM / RELEASING" : "SWING ARM / READY";
+    }
+    if (widget) widget.classList.toggle("is-launched", v >= 100);
+    if (go) go.textContent = v >= 100 ? "Start your own launch ↗" : "Complete countdown ↗";
   }
   if (range) {
-    setFinish(parseInt(range.value, 10) || 70);
-    range.addEventListener("input", function () { setFinish(parseInt(range.value, 10) || 0); });
-  }
-  function celebrate() {
-    if (!burst || reduced) return;
-    burst.innerHTML = "";
-    var colors = ["#6b93e8", "#2ec4b2", "#2456d6", "#ffffff", "#f26d54"];
-    for (var i = 0; i < 36; i++) {
-      var s = document.createElement("i");
-      s.style.background = colors[i % colors.length];
-      s.style.setProperty("--x", (Math.random() * 280 - 140) + "px");
-      s.style.setProperty("--y", (Math.random() * -220 - 30) + "px");
-      s.style.animationDelay = (Math.random() * 0.18) + "s";
-      burst.appendChild(s);
-    }
-    burst.classList.remove("go");
-    void burst.offsetWidth;
-    burst.classList.add("go");
+    setFinish(parseInt(range.value, 10) || 0);
+    range.addEventListener("input", function () {
+      if (launchFrame !== null) { cancelAnimationFrame(launchFrame); launchFrame = null; }
+      setFinish(parseInt(range.value, 10) || 0);
+    });
   }
   if (go && range) {
     go.addEventListener("click", function () {
+      if (launchFrame !== null) { cancelAnimationFrame(launchFrame); launchFrame = null; }
       if (parseInt(range.value, 10) >= 100) {
-        document.getElementById("contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        var contact = document.getElementById("contact");
+        if (contact) contact.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
         return;
       }
       if (reduced) { setFinish(100); return; }
-      var from = parseInt(range.value, 10) || 0, start = null, dur = 1500;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min(1, (ts - start) / dur);
-        var eased = 1 - Math.pow(1 - p, 4);
-        setFinish(from + (100 - from) * eased);
-        if (p < 1) requestAnimationFrame(step); else celebrate();
+      var from = parseInt(range.value, 10) || 0, start = null, dur = 1300;
+      function tick(ts) {
+        if (start === null) start = ts;
+        var progress = Math.min(1, (ts - start) / dur);
+        setFinish(from + (100 - from) * (1 - Math.pow(1 - progress, 3)));
+        launchFrame = progress < 1 ? requestAnimationFrame(tick) : null;
       }
-      requestAnimationFrame(step);
+      launchFrame = requestAnimationFrame(tick);
     });
   }
 

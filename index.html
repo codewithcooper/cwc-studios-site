@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swing Arm Studios | AI Apps and Websites for Small Businesses</title>
-<meta name="description" content="Swing Arm Studios builds AI-powered apps and websites across the finish line, from first concept or a stuck build to launch and care. Fort Myers and remote.">
+<meta name="description" content="Swing Arm Studios builds AI-powered apps and websites from concept to launch, from first concept or a stuck build to launch and care. Fort Myers and remote.">
 <link rel="canonical" href="https://cwc-studios-site.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Brian Cooper">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://cwc-studios-site.vercel.app/public/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Swing Arm Studios, apps across the finish line, with Project 326, Dawn Conwell Studios, and InSeason screenshots">
+<meta property="og:image:alt" content="Swing Arm Studios, apps from concept to launch, with Project 326, Dawn Conwell Studios, and InSeason screenshots">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Swing Arm Studios | AI Apps and Websites for Small Businesses">
-<meta name="twitter:description" content="AI-assisted apps and websites for small businesses, from first concept or a stuck build across the finish line.">
+<meta name="twitter:description" content="AI-assisted apps and websites for small businesses, from first concept or a stuck build from concept to launch.">
 <meta name="twitter:image" content="https://cwc-studios-site.vercel.app/public/og-image.jpg">
 <link rel="apple-touch-icon" href="public/swing-arm-5-clean-navy-tile.png">
 <link rel="manifest" href="site.webmanifest">
@@ -39,7 +39,7 @@
    "url": "https://cwc-studios-site.vercel.app/",
    "logo": "https://cwc-studios-site.vercel.app/public/swing-arm-5-clean-navy-tile.png",
    "image": "https://cwc-studios-site.vercel.app/public/og-image.jpg",
-   "description": "AI-assisted app and website development for small businesses, from first concept or a stuck build across the finish line to launch and care.",
+   "description": "AI-assisted app and website development for small businesses, from first concept or a stuck build from concept to launch to launch and care.",
    "founder": {
     "@id": "https://cwc-studios-site.vercel.app/#brian-cooper"
    },
@@ -187,7 +187,7 @@
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="public/swing-arm-5-clean-navy-tile.png">
 </head>
@@ -197,7 +197,7 @@
 <div class="wrap header-inner">
 <a class="brand" href="#top" aria-label="Swing Arm Studios home">
 <img decoding="async" src="public/swing-arm-5-clean-navy-tile.png" alt="" class="logo">
-<span class="brand-text">Swing Arm <strong>Studios</strong></span>
+<span class="brand-text">SWING <span class="arm-word"><span class="orange-a">A</span>RM</span> <strong>STUDIOS</strong></span>
 </a>
 <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
 <nav aria-label="Main navigation" id="mainNav">
@@ -224,26 +224,20 @@
 <div class="wrap hero-inner">
 <div class="hero-copy">
 <p class="eyebrow reveal is-visible"><span class="eyebrow-line"></span>Swing Arm Studios</p>
-<h1 class="hero-title"><span class="line">Apps across</span><span class="line">the <em>finish</em> line.</span></h1>
-<p class="tagline reveal is-visible">Swing Arm Studios builds apps for small businesses, from first concept to launch, and finishes prototypes and half-done builds that got stuck.</p>
+<h1 class="hero-title"><span class="line">Websites, apps</span><span class="line">&amp; SaaS. <em>Launched.</em></span></h1>
+<p class="tagline reveal is-visible">Helping to launch websites, apps and SaaS. From the first idea to a stalled build, we turn good work into something ready for people to use.</p>
 <div class="hero-actions reveal is-visible">
 <a class="button button-primary magnetic" href="#contact">Tell me where your project stands <span aria-hidden="true">&rarr;</span></a>
 <a class="button button-ghost magnetic" href="#proof">See what is live</a>
 </div>
-<div class="finish-widget reveal is-visible" id="finishWidget">
-<div class="finish-head">
-<label for="finishRange">Where does your project stand?</label>
-<span class="finish-status" id="finishStatus">70% and stuck</span>
-</div>
-<div class="finish-track" aria-hidden="true">
-<div class="finish-fill" id="finishFill"></div>
-<div class="finish-dot" id="finishDot"></div>
-<div class="finish-flag">&#127937;</div>
-</div>
-<input type="range" id="finishRange" min="0" max="100" value="70" step="1" aria-label="Drag to show where your project stands">
-<div class="finish-scale" aria-hidden="true"><span>Idea</span><span>Prototype</span><span>Stuck</span><span>Almost</span><span>Live</span></div>
-<button class="finish-go" id="finishGo" type="button">Take it to live</button>
-<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="finish-widget countdown-widget reveal is-visible" id="finishWidget">
+<div class="finish-head"><label for="finishRange">Your launch countdown</label><output class="finish-status" id="finishStatus" for="finishRange" aria-live="polite">T−03:00 · Final checks</output></div>
+<p class="countdown-help">Slide from the idea to liftoff. Watch the swing arm clear the rocket.</p>
+<div class="launch-stage" id="launchStage" aria-hidden="true"><div class="launch-grid"></div><div class="launch-tower"><span></span><span></span><span></span><span></span></div><div class="swing-arm"><span></span></div><div class="lambda-rocket">Λ</div><div class="launch-flame"></div><div class="launch-pad"></div><div class="launch-caption">SWING ARM / READY</div></div>
+<div class="finish-track" aria-hidden="true"><div class="finish-fill" id="finishFill"></div><div class="finish-dot" id="finishDot"></div></div>
+<input type="range" id="finishRange" min="0" max="100" value="55" step="1" aria-label="Launch countdown from T-minus ten minutes to liftoff">
+<div class="finish-scale" aria-hidden="true"><span>T−10:00</span><span>T−05:00</span><span>T−01:00</span><span>T−00:10</span><span>Launch</span></div>
+<button class="finish-go" id="finishGo" type="button">Complete countdown ↗</button>
 </div>
 </div>
 <div class="hero-visual" aria-hidden="true">
@@ -261,9 +255,9 @@
               <span class="phone-glare" aria-hidden="true"></span>
             </div>
           </div>
-          <div class="float-chip chip-stuck" data-parallax="30">70% stuck</div>
+          <div class="float-chip chip-stuck" data-parallax="30">BUILT TO LAUNCH</div>
 <div class="float-chip chip-live" data-parallax="-20">&#10003; SHIPPED</div>
-<div class="float-chip chip-review" data-parallax="30">Review: $300</div>
+
 </div>
 </div>
 <div class="marquee" aria-hidden="true">
@@ -346,7 +340,7 @@
 <div class="wrap">
 <p class="eyebrow eyebrow-dark reveal"><span class="eyebrow-line"></span>How it works</p>
 <h2 class="section-title reveal">Review. Milestones.<br>Launch. <em>Care.</em></h2>
-<div class="how-track" id="howTrack" aria-hidden="true"><div class="how-fill" id="howFill"></div><div class="how-flag">&#127937;</div></div>
+<div class="how-track" id="howTrack" aria-hidden="true"><div class="how-fill" id="howFill"></div><div class="how-flag" aria-hidden="true">Λ</div></div>
 <div class="steps">
 <article class="step reveal"><p class="step-num">01</p><h3>Review</h3><p>Tell us where the project stands. For an existing build, the $300 review gives you a clear picture and a fixed quote before any build work starts.</p></article>
 <article class="step reveal"><p class="step-num">02</p><h3>Milestones</h3><p>The work is split into quoted milestones. You approve each one, see it working, and pay for finished steps, not hours.</p></article>
@@ -423,8 +417,8 @@
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<a class="brand" href="#top"><img decoding="async" src="public/swing-arm-5-clean-navy-tile.png" alt="" class="logo"><span class="brand-text">Swing Arm <strong>Studios</strong></span></a>
-<p>Apps across the finish line.</p>
+<a class="brand" href="#top"><img decoding="async" src="public/swing-arm-5-clean-navy-tile.png" alt="" class="logo"><span class="brand-text">SWING <span class="arm-word"><span class="orange-a">A</span>RM</span> <strong>STUDIOS</strong></span></a>
+<p>Apps from concept to launch.</p>
 <p>&copy; 2026 Swing Arm Studios, part of Convergent Consulting Group, LLC</p>
 </div>
 <nav class="wrap footer-services" aria-label="Services"><a href="ai-app-development-small-business/">AI app development</a><a href="finish-stuck-app/">Finish a stuck app</a><a href="small-business-websites/">Small business websites</a><a href="app-developer-fort-myers/">App developer in Fort Myers</a><a href="kajabi-and-ministry-apps/">Kajabi and ministry apps</a></nav></footer>
