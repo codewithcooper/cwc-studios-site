@@ -5,179 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code With Cooper Studios | Apps across the finish line</title>
 <meta name="description" content="Code With Cooper Studios builds apps for small businesses, from first concept to launch, and finishes prototypes and half-done builds that got stuck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="public/cwc-studios-logo-final.png">
 </head>
 <body>
-<header class="site-header">
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
 <div class="wrap header-inner">
-<a class="brand" href="#top">
-<img src="public/cwc-studios-logo-final.png" alt="Code With Cooper Studios" class="logo">
-<span class="brand-text">Code With Cooper Studios</span>
+<a class="brand" href="#top" aria-label="Code With Cooper Studios home">
+<img src="public/cwc-studios-logo-final.png" alt="" class="logo">
+<span class="brand-text">Code With Cooper <strong>Studios</strong></span>
 </a>
-<nav aria-label="Main navigation">
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main navigation" id="mainNav">
 <ul>
 <li><a href="#problem">The problem</a></li>
 <li><a href="#offer">Offer</a></li>
 <li><a href="#how">How it works</a></li>
 <li><a href="#proof">Proof</a></li>
 <li><a href="#pricing">Pricing</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a class="nav-cta" href="#contact">Tell me where your project stands</a></li>
 </ul>
 </nav>
 </div>
 </header>
 <main id="top">
 <section class="hero">
+<div class="hero-bg" aria-hidden="true">
+<div class="blob blob-cobalt" data-parallax="18"></div>
+<div class="blob blob-teal" data-parallax="-26"></div>
+<div class="blob blob-coral" data-parallax="34"></div>
+<div class="hero-grid"></div>
+<div class="hero-grain"></div>
+</div>
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<p class="eyebrow">Code With Cooper Studios</p>
-<h1>Apps across the finish line.</h1>
-<p class="tagline">Code With Cooper Studios builds apps for small businesses, from first concept to launch, and finishes prototypes and half-done builds that got stuck.</p>
-<p class="hero-intro">New build or rescue job, the goal is the same: a working app in your customers' hands, on accounts you own.</p>
-<div class="hero-actions">
-<a class="button" href="#contact">Tell me where your project stands</a>
-<a class="button button-outline" href="#how">See how it works</a>
+<p class="eyebrow reveal is-visible"><span class="eyebrow-line"></span>Code With Cooper Studios</p>
+<h1 class="hero-title"><span class="line">Apps across</span><span class="line">the <em>finish</em> line.</span></h1>
+<p class="tagline reveal is-visible">Code With Cooper Studios builds apps for small businesses, from first concept to launch, and finishes prototypes and half-done builds that got stuck.</p>
+<div class="hero-actions reveal is-visible">
+<a class="button button-primary magnetic" href="#contact">Tell me where your project stands <span aria-hidden="true">&rarr;</span></a>
+<a class="button button-ghost magnetic" href="#proof">See what is live</a>
 </div>
+<div class="finish-widget reveal is-visible" id="finishWidget">
+<div class="finish-head">
+<label for="finishRange">Where does your project stand?</label>
+<span class="finish-status" id="finishStatus">70% and stuck</span>
+</div>
+<div class="finish-track" aria-hidden="true">
+<div class="finish-fill" id="finishFill"></div>
+<div class="finish-dot" id="finishDot"></div>
+<div class="finish-flag">&#127937;</div>
+</div>
+<input type="range" id="finishRange" min="0" max="100" value="70" step="1" aria-label="Drag to show where your project stands">
+<div class="finish-scale" aria-hidden="true"><span>Idea</span><span>Prototype</span><span>Stuck</span><span>Almost</span><span>Live</span></div>
+<button class="finish-go" id="finishGo" type="button">Take it to live</button>
+<div class="burst" id="burst" aria-hidden="true"></div>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="phone phone-back" data-parallax="-14">
+<div class="phone-screen screen-coral">
+<p class="screen-kicker">DAWN CONWELL</p>
+<p class="screen-title">Store live.<br>App live.</p>
+<div class="screen-bars"><span></span><span></span><span></span></div>
+<p class="screen-badge">&#10003; On the App Store</p>
+</div>
+</div>
+<div class="phone phone-front" data-parallax="22">
+<div class="phone-notch"></div>
+<div class="phone-screen screen-cobalt">
+<p class="screen-kicker">PROJECT 326</p>
+<p class="screen-title">Live in both<br>app stores.</p>
+<div class="screen-ring"><span>100%</span></div>
+<p class="screen-badge badge-teal">&#10003; Paying subscribers</p>
+</div>
+</div>
+<div class="float-chip chip-stuck" data-parallax="30">70% stuck</div>
+<div class="float-chip chip-live" data-parallax="-20">&#10003; SHIPPED</div>
+<div class="float-chip chip-review" data-parallax="16">Review: $300</div>
+</div>
+</div>
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<span>Start from scratch</span><i>&#10022;</i><span>Finish what you started</span><i>&#10022;</i><span>Stay looked after</span><i>&#10022;</i><span>You own the app</span><i>&#10022;</i><span>Quoted milestones</span><i>&#10022;</i>
+<span>Start from scratch</span><i>&#10022;</i><span>Finish what you started</span><i>&#10022;</i><span>Stay looked after</span><i>&#10022;</i><span>You own the app</span><i>&#10022;</i><span>Quoted milestones</span><i>&#10022;</i>
 </div>
 </div>
 </section>
-<section id="problem" class="section">
+<section class="ownership-strip">
+<div class="wrap ownership-grid">
+<div class="reveal"><h3>You own the app</h3><p>Code and store listings stay in your name.</p></div>
+<div class="reveal"><h3>You own the data</h3><p>Your accounts, your database, your control.</p></div>
+<div class="reveal"><h3>You own the customers</h3><p>Payments and subscribers belong to your business.</p></div>
+<div class="reveal"><h3>You approve milestones</h3><p>Quoted steps, paid as each one finishes.</p></div>
+</div>
+</section>
+<section id="problem" class="section section-paper">
 <div class="wrap">
-<p class="eyebrow">The problem</p>
-<h2>Most apps do not fail. They stall.</h2>
-<p class="section-intro">If any of these sound familiar, your project is not dead. It is unfinished, and unfinished is fixable.</p>
-<div class="cards">
-<article class="card">
+<p class="eyebrow eyebrow-dark reveal"><span class="eyebrow-line"></span>The problem</p>
+<h2 class="section-title reveal">Most apps do not fail.<br><em>They stall.</em></h2>
+<p class="section-intro reveal">If any of these sound familiar, your project is not dead. It is unfinished, and unfinished is fixable.</p>
+<div class="cards problem-cards">
+<article class="card problem-card tilt reveal">
+<p class="card-num">01</p>
 <h3>The prototype almost works</h3>
 <p>It demos well, but payments, logins, app store review, or the last 10 percent keep blocking launch.</p>
+<div class="stuck-bar" data-progress="90"><span></span><label>90% there, still not live</label></div>
 </article>
-<article class="card">
+<article class="card problem-card tilt reveal">
+<p class="card-num">02</p>
 <h3>The developer disappeared</h3>
 <p>Messages stopped, the code sits in a repo nobody has touched in months, and you are not sure what you actually have.</p>
+<div class="stuck-bar" data-progress="40"><span></span><label>40% known, 100% your problem</label></div>
 </article>
-<article class="card">
+<article class="card problem-card tilt reveal">
+<p class="card-num">03</p>
 <h3>The AI-built app hit 70 percent</h3>
 <p>AI tools got you most of the way fast. Now it needs real engineering to be secure, reliable, and ready for paying customers.</p>
+<div class="stuck-bar" data-progress="70"><span></span><label>70% built, 0% shipped</label></div>
 </article>
 </div>
 </div>
 </section>
-<section id="offer" class="section section-dark">
+<section id="offer" class="section section-navy">
 <div class="wrap">
-<p class="eyebrow">The offer</p>
-<h2>Three ways to work with the studio</h2>
-<p class="section-intro">Pick the door that matches where your project stands today.</p>
-<div class="cards">
-<article class="card">
+<p class="eyebrow reveal"><span class="eyebrow-line"></span>The offer</p>
+<h2 class="section-title reveal">Three ways across<br>the <em>finish line</em></h2>
+<p class="section-intro reveal">Pick the door that matches where your project stands today.</p>
+<div class="cards offer-cards">
+<article class="card offer-card offer-cobalt tilt reveal">
+<p class="offer-tag">New build</p>
 <h3>Start from scratch</h3>
-<p class="price">Builds start at $1,999 in December</p>
+<p class="price">Builds start at <strong>$1,999</strong> in December</p>
 <p>From first concept to launch. We scope the smallest version worth shipping, build it in quoted milestones, and put it in the app stores and on the web under your accounts.</p>
+<ul class="check-list"><li>Concept to launch</li><li>Quoted milestones</li><li>Your accounts, your app</li></ul>
+<a class="card-link" href="#contact">Start the conversation &rarr;</a>
 </article>
-<article class="card card-featured">
+<article class="card offer-card offer-featured tilt reveal">
+<p class="offer-tag tag-coral">Most asked for</p>
 <h3>Finish what you started</h3>
-<p class="price">Existing-build review: $300</p>
+<p class="price">Existing-build review: <strong>$300</strong></p>
 <p>For prototypes, stalled builds, and AI-built apps. It starts with a paid review: what works, what is broken, what it takes to launch, and a fixed quote for the finish. No open-ended rescue bills.</p>
+<ul class="check-list"><li>Paid review first</li><li>Fixed quote to finish</li><li>No open-ended bills</li></ul>
+<a class="card-link" href="#contact">Get the review &rarr;</a>
 </article>
-<article class="card">
+<article class="card offer-card offer-teal tilt reveal">
+<p class="offer-tag">After launch</p>
 <h3>Stay looked after</h3>
-<p class="price">Care plans from $60/month</p>
+<p class="price">Care plans from <strong>$60/month</strong></p>
 <p>After launch, one care plan keeps your site and app updated, fixed, and improving, so small issues never turn into another stalled project.</p>
+<ul class="check-list"><li>Updates and fixes</li><li>Support after launch</li><li>Room to keep growing</li></ul>
+<a class="card-link" href="#contact">Ask about care &rarr;</a>
 </article>
 </div>
-<p class="ownership">You own the app, the data, and the customers. Accounts, code, and store listings stay in your name, not the studio's.</p>
+<p class="ownership reveal">You own the app, the data, and the customers. Accounts, code, and store listings stay in your name, not the studio's.</p>
 </div>
 </section>
-<section id="how" class="section">
+<section id="how" class="section section-paper">
 <div class="wrap">
-<p class="eyebrow">How it works</p>
-<h2>Review, milestones, launch, care</h2>
+<p class="eyebrow eyebrow-dark reveal"><span class="eyebrow-line"></span>How it works</p>
+<h2 class="section-title reveal">Review. Milestones.<br>Launch. <em>Care.</em></h2>
+<div class="how-track" id="howTrack" aria-hidden="true"><div class="how-fill" id="howFill"></div><div class="how-flag">&#127937;</div></div>
 <div class="steps">
-<article class="step">
-<p class="step-number">1</p>
-<h3>Review</h3>
-<p>Tell us where the project stands. For an existing build, the $300 review gives you a clear picture and a fixed quote before any build work starts.</p>
-</article>
-<article class="step">
-<p class="step-number">2</p>
-<h3>Milestones</h3>
-<p>The work is split into quoted milestones. You approve each one, see it working, and pay for finished steps, not hours.</p>
-</article>
-<article class="step">
-<p class="step-number">3</p>
-<h3>Launch</h3>
-<p>App store submission, payments, and the final checks are handled as part of the build, on your own developer and business accounts.</p>
-</article>
-<article class="step">
-<p class="step-number">4</p>
-<h3>Care</h3>
-<p>A care plan from $60/month keeps everything updated and supported after launch, with room to add features as customers ask.</p>
-</article>
+<article class="step reveal"><p class="step-num">01</p><h3>Review</h3><p>Tell us where the project stands. For an existing build, the $300 review gives you a clear picture and a fixed quote before any build work starts.</p></article>
+<article class="step reveal"><p class="step-num">02</p><h3>Milestones</h3><p>The work is split into quoted milestones. You approve each one, see it working, and pay for finished steps, not hours.</p></article>
+<article class="step reveal"><p class="step-num">03</p><h3>Launch</h3><p>App store submission, payments, and the final checks are handled as part of the build, on your own developer and business accounts.</p></article>
+<article class="step reveal"><p class="step-num">04</p><h3>Care</h3><p>A care plan from $60/month keeps everything updated and supported after launch, with room to add features as customers ask.</p></article>
 </div>
 </div>
 </section>
-<section id="proof" class="section section-dark">
+<section id="proof" class="section section-ink">
 <div class="wrap">
-<p class="eyebrow">Proof</p>
-<h2>Real apps, live now</h2>
-<p class="section-intro">No mockups and no inflated claims. This is what is actually live, and what is still in progress, labeled as such.</p>
-<div class="cards">
-<article class="card">
-<p class="status">LIVE</p>
-<h3>Project 326</h3>
-<p>Live in both app stores with paying subscribers. Built, launched, and looked after by the studio.</p><p><a href="https://project326.io">Visit Project 326</a></p>
+<p class="eyebrow reveal"><span class="eyebrow-line"></span>Proof</p>
+<h2 class="section-title reveal">Real apps.<br><em>Live now.</em></h2>
+<p class="section-intro reveal">No mockups and no inflated claims. This is what is actually live, and what is still in progress, labeled as such.</p>
+<div class="proof-grid">
+<article class="proof-card tilt reveal">
+<div class="device device-cobalt" aria-hidden="true"><div class="device-notch"></div><div class="device-screen"><p class="screen-kicker">PROJECT 326</p><p class="device-title">Both stores.<br>Paying users.</p><div class="device-ring"><span>100%</span></div><p class="screen-badge badge-teal">&#10003; LIVE</p></div></div>
+<div class="proof-copy"><p class="status status-live">&#9679; LIVE</p><h3>Project 326</h3><p>Live in both app stores with paying subscribers. Built, launched, and looked after by the studio.</p><a href="https://project326.io">Visit Project 326 &rarr;</a></div>
 </article>
-<article class="card">
-<p class="status">LIVE</p>
-<h3>Dawn Conwell Studios</h3>
-<p>Online store live, and the iOS app went live on the Apple App Store on December 10, 2026. Google Play release is in progress.</p>
-<p><a href="https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046">View on the App Store</a> | <a href="https://dawnconwellart.com">Visit the store</a></p>
+<article class="proof-card tilt reveal">
+<div class="device device-coral" aria-hidden="true"><div class="device-notch"></div><div class="device-screen"><p class="screen-kicker">DAWN CONWELL</p><p class="device-title">Store live.<br>App live.</p><div class="screen-bars"><span></span><span></span><span></span></div><p class="screen-badge">&#10003; APP STORE</p></div></div>
+<div class="proof-copy"><p class="status status-live">&#9679; LIVE</p><h3>Dawn Conwell Studios</h3><p>Online store live, and the iOS app went live on the Apple App Store on December 10, 2026. Google Play release is in progress.</p><a href="https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046">View on the App Store &rarr;</a><a href="https://dawnconwellart.com">Visit the store &rarr;</a></div>
 </article>
-<article class="card">
-<p class="status">IN DEVELOPMENT</p>
-<h3>InSeason</h3>
-<p>In development with a pilot underway. Not launched yet, and we will say so plainly until it is.</p>
+<article class="proof-card tilt reveal">
+<div class="device device-teal" aria-hidden="true"><div class="device-notch"></div><div class="device-screen"><p class="screen-kicker">INSEASON</p><p class="device-title">Pilot<br>underway.</p><div class="device-progress"><span></span></div><p class="screen-badge badge-outline">IN DEVELOPMENT</p></div></div>
+<div class="proof-copy"><p class="status status-dev">&#9679; IN DEVELOPMENT</p><h3>InSeason</h3><p>In development with a pilot underway. Not launched yet, and we will say so plainly until it is.</p></div>
 </article>
 </div>
 </div>
 </section>
-<section id="pricing" class="section">
+<section id="pricing" class="section section-paper">
 <div class="wrap">
-<p class="eyebrow">Pricing</p>
-<h2>Clear numbers, quoted milestones</h2>
-<ul class="price-list">
-<li><strong>Existing-build review:</strong> $300. A paid review of your prototype or half-done build, ending in a fixed quote to finish it.</li>
-<li><strong>New builds:</strong> start at $1,999 in December, split into quoted milestones you approve as you go.</li>
-<li><strong>Care plans:</strong> from $60/month after launch, covering updates, fixes, and support for your site and app.</li>
-</ul>
-<p class="secondary">Also available: Sermon to Social Media for pastors and churches at $99/month, and Kajabi course setup and build support. Ask when you get in touch.</p>
+<p class="eyebrow eyebrow-dark reveal"><span class="eyebrow-line"></span>Pricing</p>
+<h2 class="section-title reveal">Clear numbers.<br><em>Quoted milestones.</em></h2>
+<div class="price-grid">
+<article class="price-card tilt reveal"><p class="price-label">Existing-build review</p><p class="price-big">$<span data-count="300">0</span></p><p>A paid review of your prototype or half-done build, ending in a fixed quote to finish it.</p></article>
+<article class="price-card price-featured tilt reveal"><p class="price-label">New builds, December</p><p class="price-big">$<span data-count="1999">0</span><small> starting</small></p><p>Split into quoted milestones you approve as you go. You pay for finished steps, not hours.</p></article>
+<article class="price-card tilt reveal"><p class="price-label">Care plans</p><p class="price-big">$<span data-count="60">0</span><small>/month</small></p><p>From $60/month after launch, covering updates, fixes, and support for your site and app.</p></article>
+</div>
+<div class="secondary-band reveal">
+<div><h3>Also from the studio</h3><p>Sermon to Social Media for pastors and churches at $99/month, and Kajabi course setup and build support.</p></div>
+<a class="button button-dark magnetic" href="#contact">Ask when you get in touch</a>
+</div>
 </div>
 </section>
-<section id="about" class="section">
+<section id="about" class="section section-about">
 <div class="wrap about-inner">
-<img src="public/brian-cooper.jpg" alt="Brian Cooper" class="about-photo">
-<div>
-<p class="eyebrow">About</p>
-<h2>Run by Brian Cooper</h2>
-<p>Code With Cooper Studios is Brian Cooper's studio. You work directly with the person building your app, and the work is judged by one standard: shipped, live, and yours.</p>
+<div class="about-photo-wrap reveal" data-parallax="10"><img src="public/brian-cooper.jpg" alt="Brian Cooper" class="about-photo"><div class="about-badge">Brian Cooper<br><span>Founder, CWC Studios</span></div></div>
+<div class="reveal">
+<p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>About</p>
+<h2 class="section-title">Run by<br><em>Brian Cooper</em></h2>
+<p class="about-copy">Code With Cooper Studios is Brian Cooper's studio. You work directly with the person building your app, and the work is judged by one standard: shipped, live, and yours.</p>
+<p class="about-copy">This site is part of the proof. If you want your website or app to feel like this, that is exactly the work the studio sells.</p>
 </div>
 </div>
 </section>
-<section id="contact" class="section section-dark">
-<div class="wrap">
-<p class="eyebrow">Contact</p>
-<h2>Tell me where your project stands</h2>
+<section id="contact" class="section section-contact">
+<div class="contact-bg" aria-hidden="true"><div class="blob blob-teal"></div><div class="blob blob-coral"></div></div>
+<div class="wrap contact-inner reveal">
+<p class="eyebrow"><span class="eyebrow-line"></span>Contact</p>
+<h2 class="contact-title">Tell me where<br>your project <em>stands</em></h2>
 <p class="section-intro">Starting fresh, stuck at 70 percent, or picking up after a developer disappeared? Say where things stand and what launch looks like for you.</p>
-<p><a class="button" href="mailto:hello@cwcstudios.example">hello@cwcstudios.example</a></p>
+<a class="button button-primary button-big magnetic" href="mailto:hello@cwcstudios.example">hello@cwcstudios.example</a>
 <p class="placeholder-note">Placeholder: professional email on the studio domain is not set up yet.</p>
 </div>
 </section>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>Code With Cooper Studios</p>
-<p>Apps across the finish line.</p><p>&copy; 2026 Code With Cooper Studios, part of Convergent Solutions LLC</p>
+<a class="brand" href="#top"><img src="public/cwc-studios-logo-final.png" alt="" class="logo"><span class="brand-text">Code With Cooper <strong>Studios</strong></span></a>
+<p>Apps across the finish line.</p>
+<p>&copy; 2026 Code With Cooper Studios, part of Convergent Solutions LLC</p>
 </div>
 </footer>
+<script src="script.js" defer></script>
 </body>
 </html>
