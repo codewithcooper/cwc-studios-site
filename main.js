@@ -24,12 +24,29 @@
   var toggle = document.getElementById("navToggle");
   var nav = document.getElementById("mainNav");
   if (toggle && nav) {
+    function setMenuOpen(open) {
+      nav.classList.toggle("open", open);
+      header.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
     toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      setMenuOpen(!nav.classList.contains("open"));
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+      if (e.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (nav.classList.contains("open") && !header.contains(e.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", function (e) {
+      if (e.matches) setMenuOpen(false);
     });
   }
 
