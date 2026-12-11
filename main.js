@@ -72,6 +72,8 @@
   var countdownFrame = null;
   var smokeTimer = null;
   var previousValue = range ? Number(range.value) : 0;
+  var autoCountdownHandled = false;
+  var manualCountdownControl = false;
 
   // One second per ten slider units; the visual scene renders every frame.
   // Only the text is rounded up to whole T-minus seconds.
@@ -180,6 +182,7 @@
   if (range) {
     setFinish(Number(range.value) || 0);
     range.addEventListener("input", function () {
+      manualCountdownControl = true;
       // Mouse, touch and keyboard interaction can interrupt the moving scene.
       var before = previousValue;
       stopCountdown();
@@ -194,6 +197,7 @@
   }
   if (go && range) {
     go.addEventListener("click", function () {
+      manualCountdownControl = true;
       if (countdownFrame !== null || Number(range.value) >= 100) {
         stopCountdown();
         stopSmoke();
@@ -202,6 +206,27 @@
       }
       startCountdown(Number(range.value));
     });
+  }
+
+  // Begin the full client journey only on its first entrance into view.
+  // Scrolling remains entirely native; manual controls always win.
+  if (widget && range) {
+    if (reduced) {
+      setFinish(100); // Static final state, without smoke or a timed auto-run.
+    } else if ("IntersectionObserver" in window) {
+      var launchObserver = new IntersectionObserver(function (entries) {
+        if (autoCountdownHandled || manualCountdownControl) {
+          launchObserver.disconnect();
+          return;
+        }
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          autoCountdownHandled = true;
+          launchObserver.disconnect();
+          startCountdown(0);
+        }
+      }, { threshold: 0.2 });
+      launchObserver.observe(widget);
+    }
   }
 
   if (fine && !reduced) {
