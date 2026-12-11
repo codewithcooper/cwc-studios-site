@@ -739,3 +739,9 @@ body{overflow-x:clip}
 .problem-cards .problem-card .stuck-bar label{
   margin:0;line-height:1.2;align-self:start;min-width:0;overflow-wrap:anywhere
 }
+
+/* Orange crossbar-free launch lambda in every wordmark, matching Montserrat. */
+.brand-text .orange-a,.footer-wordmark .orange-a,.eyebrow .orange-a{color:#f58b32!important;font-family:Montserrat,system-ui,sans-serif;font-weight:inherit;font-style:normal;-webkit-text-stroke:0}
+.footer-wordmark{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:.035em}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
