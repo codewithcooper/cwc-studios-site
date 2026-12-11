@@ -997,3 +997,38 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce) {
   .site-header nav#mainNav{transition:none}
 }
+
+/* Motion performance: scroll indicators use compositor scaling, not layout widths. */
+.scroll-progress{width:100%;transform:scaleX(0);transform-origin:left center;will-change:auto}
+.how-fill{width:100%;transform:scaleX(0);transform-origin:left center;transition:none}
+.stuck-bar span{width:100%;transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+/* Remove legacy margin animation: the newer transform-based floats remain. */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes pulsebar{0%,100%{transform:scaleX(.56)}50%{transform:scaleX(.72)}}
+.device-progress span{width:100%;transform-origin:left center}
+.launch-flame{height:30px;transform:scaleY(var(--lift));transform-origin:bottom center;transition:transform .22s ease-out}
+.finish-dot{transition:transform .25s ease}
+@media(max-width:760px){
+  .blob{filter:blur(44px);opacity:.28}
+  .marquee,.offer-card{backdrop-filter:none}
+  .phone{box-shadow:0 16px 36px rgba(0,0,0,.29),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .phone-back,.phone-front,.phone-dawn{box-shadow:0 16px 36px rgba(0,0,0,.29),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .launch-smoke span{filter:blur(1.5px)}
+  .site-header.scrolled{backdrop-filter:none;background:rgba(8,20,38,.96)}
+}
+.hero-visual:not(.motion-visible) .phone-shot,
+.hero-visual:not(.motion-visible) .phone-glare,
+.hero-visual:not(.motion-visible) .float-chip,
+.hero-visual:not(.motion-visible) .phone,
+.marquee:not(.motion-visible) .marquee-track,
+.proof-grid:not(.motion-visible) .phone-glare,
+.proof-grid:not(.motion-visible) .device-progress span{animation-play-state:paused!important}
+.hero-visual .phone,.float-chip,.price-card,.card,.proof-card{will-change:auto}
+.hero-visual.motion-visible .phone{will-change:transform}
+.launch-stage.smoke-active .launch-smoke span{will-change:transform,opacity}
+.launch-smoke span{will-change:auto}
+@media(prefers-reduced-motion:reduce){
+  .scroll-progress,.how-fill{transition:none}
+  .stuck-bar span{transition:none}
+  .hero-visual .phone{will-change:auto}
+}
