@@ -725,3 +725,10 @@ body{overflow-x:clip}
   .proof-grid .proof-status-badge{min-height:0}
   .proof-grid .proof-copy h3{min-height:0}
 }
+
+/* Problem cards: solid navy numbering in every column, including 03.
+   Shared card flow keeps progress bars aligned when text wraps. */
+.problem-cards{align-items:stretch}
+.problem-cards .problem-card{display:flex;flex-direction:column;min-width:0;height:100%}
+.problem-cards .problem-card .card-num{color:var(--cobalt);-webkit-text-stroke:0;text-shadow:none}
+.problem-cards .problem-card .stuck-bar{margin-top:auto;padding-top:26px}
