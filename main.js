@@ -5,18 +5,25 @@
   var header = document.getElementById("siteHeader");
   var progress = document.querySelector(".scroll-progress");
   var howFill = document.getElementById("howFill");
-  var howSection = document.getElementById("how");
+  var howTrack = document.getElementById("howTrack");
+  var howFlag = howTrack && howTrack.querySelector(".how-flag");
   var scrollPending = false;
   function onScroll() {
     var y = window.scrollY || 0;
     if (header) header.classList.toggle("scrolled", y > 40);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
-    if (howFill && howSection) {
-      var r = howSection.getBoundingClientRect();
-      var p = (window.innerHeight - r.top) / (r.height + window.innerHeight * 0.4);
-      p = Math.max(0, Math.min(1, p));
-      howFill.style.transform = "scaleX(" + (reduced ? 1 : p) + ")";
+    if (howFill && howTrack) {
+      // Map directly to the visible rail, not the much taller four-card section.
+      // Fill completes while the rail is in the middle of the viewport; the
+      // remaining scroll distance lifts Lambda. Scrolling upward reverses both.
+      var top = howTrack.getBoundingClientRect().top;
+      var travel = Math.max(1, window.innerHeight * 0.42);
+      var phase = Math.max(0, Math.min(1, (window.innerHeight * 0.82 - top) / travel));
+      var fill = reduced ? 1 : Math.min(1, phase / 0.78);
+      var lift = reduced ? 0 : Math.max(0, Math.min(1, (phase - 0.78) / 0.22));
+      howFill.style.transform = "scaleX(" + fill + ")";
+      if (howFlag) howFlag.style.transform = "translateY(calc(-54% - " + (lift * 20).toFixed(2) + "px))";
     }
   }
   function scheduleScroll() {

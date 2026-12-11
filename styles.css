@@ -1041,3 +1041,8 @@ body{overflow-x:clip}
   .hero-visual .phone-front,.hero-visual .phone-back,.hero-visual .phone-dawn{animation:none!important}
   .marquee-track{animation:none!important}
 }
+
+/* The Lambda launches only after the scroll-linked rail has filled. Both
+   properties are compositor transforms and reverse on upward scrolling. */
+.how-flag{will-change:auto}
+@media(prefers-reduced-motion:reduce){.how-fill{transform:scaleX(1)!important}.how-flag{transform:translateY(-54%)!important}}
