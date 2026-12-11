@@ -701,3 +701,27 @@ body{overflow-x:clip}
 .countdown-widget .mission-step{margin:14px 0 5px;padding:9px 11px;background:rgba(3,10,20,.42);border-left:2px solid #f58b32;border-radius:3px;min-width:0}
 .countdown-widget .mission-step .finish-status{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em;overflow-wrap:anywhere}
 @media(max-width:390px){.countdown-widget .mission-step{padding:8px}.countdown-widget .mission-step .finish-status{font-size:.8rem}}
+
+/* Uniform proof-card hierarchy: status, image, title, two-part description, links. */
+.proof-grid{align-items:stretch}
+.proof-grid .proof-card{display:flex;flex-direction:column;min-width:0;height:100%}
+.proof-grid .proof-status-badge{
+  display:flex;align-items:center;min-height:3.9em;margin:0 0 22px;
+  padding:9px 12px;border:1px solid rgba(57,201,167,.32);
+  border-radius:8px;background:rgba(57,201,167,.09);color:#67e1c2;
+  font:800 .67rem/1.45 Montserrat,system-ui,sans-serif;letter-spacing:.025em;
+  overflow-wrap:anywhere
+}
+.proof-grid .proof-status-pilot{border-color:rgba(245,139,50,.35);background:rgba(245,139,50,.09);color:#ffb26f}
+.proof-grid .device{flex:none;margin-bottom:26px;max-width:100%}
+.proof-grid .proof-copy{display:flex;flex-direction:column;flex:1;min-width:0}
+.proof-grid .proof-copy h3{margin:0 0 12px;min-height:2.5em}
+.proof-grid .proof-description{margin:0 0 18px;line-height:1.6}
+.proof-grid .proof-description span{display:block;margin-top:8px;color:#aebfd3}
+.proof-grid .proof-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto;padding-top:12px;min-height:3em}
+.proof-grid .proof-links a{display:inline-block;margin:0;overflow-wrap:anywhere}
+.proof-grid .proof-link-note{color:#aebfd3;font-weight:700;font-size:.9rem}
+@media(max-width:760px){
+  .proof-grid .proof-status-badge{min-height:0}
+  .proof-grid .proof-copy h3{min-height:0}
+}
