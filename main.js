@@ -249,6 +249,7 @@
   var visual = document.querySelector(".hero-visual");
   var frontPhone = document.querySelector(".phone-front");
   var backPhone = document.querySelector(".phone-back");
+  var dawnPhone = document.querySelector(".phone-dawn");
   if (hero && visual && frontPhone && backPhone && !reduced) {
     visual.classList.add("motion-live");
     var layers = Array.prototype.slice.call(hero.querySelectorAll("[data-parallax]"));
@@ -291,6 +292,17 @@
         " rotate(" + (-6.5 + Math.sin(t * 0.55 + 2.2) * 1.7 - curX * 2 + curScroll * 2.4).toFixed(2) + "deg)" +
         " rotateY(" + (11.5 - curX * 9.5 + Math.sin(t * 0.66 + 1.8) * 3.6 - curScroll * 6).toFixed(2) + "deg)" +
         " rotateX(" + (3 + curY * 6 + Math.cos(t * 0.8 + 2.6) * 1.8).toFixed(2) + "deg)";
+      if (dawnPhone) {
+        // Third app phone moves on a distinct, subdued phase; it stays
+        // within the hero visual rather than drifting toward the copy.
+        var dx = (Math.sin(t * 0.81 + 1.8) * 7 + curX * 13 - curScroll * 9) * amp;
+        var dy = (Math.sin(t * 0.94 + 2.7) * 13 - curY * 10 - curScroll * 24) * amp;
+        dawnPhone.style.transform =
+          "translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0)" +
+          " rotate(" + (8 + Math.sin(t * 0.58 + 1.1) * 1.5 + curX * 1.4).toFixed(2) + "deg)" +
+          " rotateY(" + (9 - curX * 6).toFixed(2) + "deg)" +
+          " rotateX(" + (2 + curY * 4).toFixed(2) + "deg)";
+      }
       layers.forEach(function (el) {
         var depth = parseFloat(el.getAttribute("data-parallax")) || 0;
         var lx = curX * depth * amp;
