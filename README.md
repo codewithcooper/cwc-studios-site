@@ -1,22 +1,22 @@
-# CWC Studios
+# Swing Arm Studios
 
-Code With Cooper Studios: developer showcase site for Brian Cooper, full-stack developer. Apps for small businesses, with AI built in.
+Swing Arm Studios: developer showcase site for Brian Cooper, full-stack developer. Apps for small businesses, with AI built in.
 
 ## Site
 
 Open `index.html` in a browser, or serve the folder with any static file server. The site is a single page with these sections:
 
-- Hero: Code With Cooper Studios, with the tagline "Apps for small businesses, with AI built in."
+- Hero: Swing Arm Studios, with the tagline "Apps for small businesses, with AI built in."
 - Services: websites that can grow into apps, AI-integrated custom apps, one care plan, Sermon to Social Media at $99/month, and Kajabi course setup and build support.
 - Work: Project 326, Dawn Conwell Studios, and InSeason (in development).
 - About: Brian Cooper, full-stack developer, Altcademy certified, with 28 years of pastoral ministry and work as an author.
-- Contact: CWC Studios is part of Convergent Consulting Group, LLC.
+- Contact: Swing Arm Studios is part of Convergent Consulting Group, LLC.
 
 ## Files
 
 - `index.html`: page content and structure.
 - `styles.css`: black, white, and cobalt blue (#0031FD) styling.
-- `public/cwc-studios-logo-final.png`: CWC Studios logo, used in the site header.
+- `public/swing-arm-5-clean-navy-tile.png`: Swing Arm Studios logo, used in the site header.
 - `public/brian-cooper.jpg`: photo of Brian Cooper, used in the About section.
 
 ## Placeholder

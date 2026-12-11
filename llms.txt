@@ -1,6 +1,6 @@
-# CWC Studios
+# Swing Arm Studios
 
-> Code With Cooper Studios, part of Convergent Consulting Group, LLC. Brian Cooper is an AI-assisted product builder in Fort Myers, Southwest Florida, working remotely. CWC Studios helps small businesses get apps across the finish line, from first concept or wherever a build got stuck, through launch and ongoing care.
+> Swing Arm Studios, part of Convergent Consulting Group, LLC. Brian Cooper is an AI-assisted product builder in Fort Myers, Southwest Florida, working remotely. Swing Arm Studios helps small businesses get apps across the finish line, from first concept or wherever a build got stuck, through launch and ongoing care.
 
 ## Services
 - [AI app development for small businesses](https://cwc-studios-site.vercel.app/ai-app-development-small-business/)

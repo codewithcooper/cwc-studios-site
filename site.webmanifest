@@ -1,13 +1,13 @@
 {
- "name": "CWC Studios",
- "short_name": "CWC Studios",
+ "name": "Swing Arm Studios",
+ "short_name": "Swing Arm Studios",
  "start_url": "/",
  "display": "standalone",
  "background_color": "#07111f",
  "theme_color": "#07111f",
  "icons": [
   {
-   "src": "public/cwc-studios-logo-final.png",
+   "src": "public/swing-arm-5-clean-navy-tile.png",
    "sizes": "512x512",
    "type": "image/png"
   }
