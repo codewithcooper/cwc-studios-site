@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cwc-studios-site.vercel.app/sitemap.xml
+Sitemap: https://www.swingarmstudios.com/sitemap.xml
