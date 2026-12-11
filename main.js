@@ -66,7 +66,7 @@
   var fill = document.getElementById("finishFill");
   var dot = document.getElementById("finishDot");
   var status = document.getElementById("finishStatus");
-  var go = document.getElementById("finishGo");
+  var reset = document.getElementById("finishReset");
   var stage = document.getElementById("launchStage");
   var widget = document.getElementById("finishWidget");
   var countdownFrame = null;
@@ -145,8 +145,7 @@
       }
     }
     if (widget) widget.classList.toggle("is-launched", v >= 100);
-    if (go) go.textContent = countdownFrame !== null ? "Reset countdown ↺" :
-      v >= 100 ? "Replay countdown ↺" : "Complete countdown ↗";
+
     previousValue = v;
   }
   function finishLaunch() {
@@ -177,7 +176,7 @@
       countdownFrame = requestAnimationFrame(frame);
     }
     countdownFrame = requestAnimationFrame(frame);
-    if (go) go.textContent = "Reset countdown ↺";
+
   }
   if (range) {
     setFinish(Number(range.value) || 0);
@@ -195,16 +194,12 @@
       } else setFinish(selected);
     });
   }
-  if (go && range) {
-    go.addEventListener("click", function () {
+  if (reset && range) {
+    reset.addEventListener("click", function () {
       manualCountdownControl = true;
-      if (countdownFrame !== null || Number(range.value) >= 100) {
-        stopCountdown();
-        stopSmoke();
-        setFinish(0);
-        return;
-      }
-      startCountdown(Number(range.value));
+      stopCountdown();
+      stopSmoke();
+      setFinish(0);
     });
   }
 

@@ -553,3 +553,14 @@ body{overflow-x:clip}
   .countdown-widget .finish-status{line-height:1.35}
 }
 @media(max-width:390px){.countdown-widget .finish-scale{font-size:.49rem;gap:2px}}
+
+/* One combined pricing section, anchored to #pricing (legacy #offer still works). */
+.merged-pricing{position:relative}
+.merged-pricing .anchor-alias{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.merged-pricing .price-note{color:#dbe4ee}
+.merged-pricing .merged-studio-band{color:#102449}
+.merged-pricing .merged-studio-band h3,.merged-pricing .merged-studio-band p{color:#102449}
+.countdown-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.countdown-actions .finish-go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.finish-reset{margin-top:16px;padding:12px 18px;color:#f3f5fa;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;font:700 .9rem Montserrat,system-ui,sans-serif;cursor:pointer}
+.finish-reset:hover,.finish-reset:focus-visible{border-color:#f58b32;color:#ffb26f}
