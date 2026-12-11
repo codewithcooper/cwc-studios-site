@@ -543,3 +543,13 @@ body{overflow-x:clip}
   .section-about{padding-bottom:32px}
   .section-about + .seo-services{padding-top:40px}
 }
+
+/* Client journey checkpoints: reserve space so labels change without shifting layout. */
+.countdown-process-detail{min-height:2.8em;margin:0 0 10px;color:#f1f4f9;font-size:.88rem;line-height:1.4;font-weight:500;overflow-wrap:anywhere}
+.countdown-widget .finish-status{overflow-wrap:anywhere}
+.countdown-widget .finish-scale{gap:3px}
+@media(max-width:760px){
+  .countdown-process-detail{min-height:4.2em;font-size:.82rem}
+  .countdown-widget .finish-status{line-height:1.35}
+}
+@media(max-width:390px){.countdown-widget .finish-scale{font-size:.49rem;gap:2px}}

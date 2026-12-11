@@ -78,15 +78,21 @@
   function secondsLeft(v) {
     return Math.max(0, Math.ceil((100 - v) / 10 - 0.000001));
   }
-  function labelFor(v) {
+  var processDetail = document.getElementById("finishProcessDetail");
+  // Checkpoints start at T-10, -08, -06, -04, -02 and -00.
+  // Odd-numbered seconds retain the most recent checkpoint.
+  function checkpointFor(v) {
     var seconds = secondsLeft(v);
-    if (seconds === 0) return "T-00:00 · LIFTOFF";
-    var clock = "T-00:" + String(seconds).padStart(2, "0");
-    var stageName = seconds <= 1 ? "Swing arm releasing" :
-      seconds <= 3 ? "Ignition checks" :
-      seconds <= 5 ? "Final checks" :
-      seconds <= 7 ? "Systems ready" : "On the pad";
-    return clock + " · " + stageName;
+    if (seconds >= 9) return { title: "Idea", detail: "Scope call with Brian: tell us what your app needs to do." };
+    if (seconds >= 7) return { title: "Plan & price", detail: "Agree on scope, price, and milestones before work begins." };
+    if (seconds >= 5) return { title: "Design", detail: "Review and approve the look and feel together." };
+    if (seconds >= 3) return { title: "Build", detail: "Watch your app take shape through approved milestones." };
+    if (seconds >= 1) return { title: "Test together", detail: "Review the app with Brian and work through fixes." };
+    return { title: "Liftoff", detail: "Launch and handoff, with your accounts and code." };
+  }
+  function labelFor(v) {
+    var clock = "T-00:" + String(secondsLeft(v)).padStart(2, "0");
+    return clock + " · " + checkpointFor(v).title;
   }
   function stopSmoke() {
     if (smokeTimer !== null) { clearTimeout(smokeTimer); smokeTimer = null; }
@@ -109,7 +115,14 @@
     }
     if (fill) fill.style.width = v + "%";
     if (dot) dot.style.left = v + "%";
-    if (status) status.textContent = labelFor(v);
+    if (status) {
+      var label = labelFor(v);
+      if (status.textContent !== label) status.textContent = label;
+    }
+    if (processDetail) {
+      var detail = checkpointFor(v).detail;
+      if (processDetail.textContent !== detail) processDetail.textContent = detail;
+    }
     if (stage) {
       // Detach gradually over the last two real seconds.
       stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 80) / 20)).toFixed(4));
