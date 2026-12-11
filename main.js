@@ -345,3 +345,107 @@
   }
 }})();
 
+
+/* Accessible project inquiry modal. Every contact/Launch anchor is an entry
+   point; never claim a send when the server has no delivery/storage provider. */
+(function () {
+  var dialog = document.getElementById("contactDialog");
+  var form = document.getElementById("contactForm");
+  if (!dialog || !form || typeof dialog.showModal !== "function") return;
+  var close = document.getElementById("contactDialogClose");
+  var cancel = document.getElementById("contactCancel");
+  var status = document.getElementById("contactFormStatus");
+  var submit = document.getElementById("contactSubmit");
+  var fallback = document.getElementById("contactEmailFallback");
+  var started = document.getElementById("contactStartedAt");
+  var firstField = form.elements.namedItem("name");
+  var previousFocus = null;
+
+  function openContact() {
+    if (dialog.open) return;
+    previousFocus = document.activeElement;
+    status.textContent = "";
+    status.removeAttribute("data-state");
+    fallback.hidden = true;
+    started.value = String(Date.now());
+    dialog.showModal();
+    if (firstField) firstField.focus();
+    var nav = document.getElementById("mainNav");
+    var toggle = document.getElementById("navToggle");
+    if (nav) nav.classList.remove("open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+  function closeContact() { if (dialog.open) dialog.close(); }
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest("a[href='#contact'],[data-contact-open]");
+    if (!el) return;
+    event.preventDefault();
+    openContact();
+  });
+  if (close) close.addEventListener("click", closeContact);
+  if (cancel) cancel.addEventListener("click", closeContact);
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) closeContact();
+  });
+  dialog.addEventListener("close", function () {
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+  });
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash === "#contact") openContact();
+  });
+  // Subpage calls to ../#contact arrive here; open immediately on landing.
+  if (window.location.hash === "#contact") openContact();
+
+  function fallbackDraft(info) {
+    var subject = "Swing Arm Studios inquiry: " + (info.projectType || "Project");
+    var body = "Name: " + info.name + "\nEmail: " + info.email +
+      "\nPhone: " + (info.phone || "Not provided") +
+      "\nProject: " + info.projectType + "\nStage: " + info.projectStage +
+      "\n\n" + info.description.slice(0, 1400);
+    fallback.href = "mailto:brian@swingarmstudios.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    fallback.hidden = false;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!form.reportValidity() || submit.disabled) return;
+    var info = Object.fromEntries(new FormData(form).entries());
+    status.textContent = "Checking the submission…";
+    status.removeAttribute("data-state");
+    fallback.hidden = true;
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
+    try {
+      var response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
+        body: JSON.stringify(info)
+      });
+      var result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.message || "Online submission could not be completed.");
+      }
+      status.dataset.state = "success";
+      status.textContent = result.mode === "emailed"
+        ? "Message accepted for email delivery. Thank you for reaching out."
+        : result.mode === "emailed_and_saved"
+          ? "Message received and saved, with email accepted for delivery."
+          : "Message saved securely. Email delivery is not yet active.";
+      form.reset();
+      started.value = String(Date.now());
+    } catch (error) {
+      status.dataset.state = "error";
+      status.textContent = (error && error.message ? error.message : "Could not send your message.") +
+        " No online confirmation was recorded. You can open an email draft instead.";
+      fallbackDraft(info);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Send message";
+      form.removeAttribute("aria-busy");
+    }
+  });
+})();

@@ -422,11 +422,32 @@
 <p class="eyebrow"><span class="eyebrow-line"></span>Contact</p>
 <h2 class="contact-title">Tell me where<br>your project <em>stands</em></h2>
 <p class="section-intro">Starting fresh, stuck at 70 percent, or picking up after a developer disappeared? Say where things stand and what launch looks like for you.</p>
-<a class="button button-primary button-big magnetic" href="https://github.com/codewithcooper" target="_blank" rel="noopener">Message Brian</a>
-<p class="placeholder-note">Studio email coming soon.</p>
+<button class="button button-primary button-big magnetic" type="button" data-contact-open>Message Brian</button>
 </div>
 </section>
 </main>
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle" aria-describedby="contactDialogIntro">
+  <div class="contact-dialog-header">
+    <div><p class="contact-dialog-eyebrow">START YOUR PROJECT</p><h2 id="contactDialogTitle">Message Brian</h2><p id="contactDialogIntro">Tell me a little about what you are building or where you got stuck.</p></div>
+    <button type="button" class="contact-dialog-close" id="contactDialogClose" aria-label="Close contact form">&times;</button>
+  </div>
+  <form id="contactForm" class="contact-form" method="post" action="/api/contact">
+    <div class="contact-form-grid">
+      <label>Your name <span aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+      <label>Email <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Phone <span class="contact-optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Project type <span aria-hidden="true">*</span><select name="projectType" required><option value="">Choose a type</option><option value="new_app">New app or SaaS</option><option value="existing_app">Finish an existing app</option><option value="website">Website</option><option value="care">Ongoing care</option><option value="other">Something else</option></select></label>
+      <label class="contact-form-full">Where are you in the process? <span aria-hidden="true">*</span><select name="projectStage" required><option value="">Choose a stage</option><option value="idea">Just an idea</option><option value="planning">Planning or design</option><option value="building">Already building</option><option value="stuck">Stuck or need a second look</option><option value="launched">Launched; need help</option></select></label>
+      <label class="contact-form-full">What do you need help with? <span aria-hidden="true">*</span><textarea name="description" minlength="20" maxlength="4000" rows="5" required placeholder="What are you trying to launch? What already exists, and what would success look like?"></textarea></label>
+    </div>
+    <div class="contact-honeypot" aria-hidden="true"><label>Leave this field blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <input type="hidden" name="startedAt" id="contactStartedAt" value="">
+    <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+    <a id="contactEmailFallback" class="contact-email-fallback" href="mailto:brian@swingarmstudios.com" hidden>Open an email draft to Brian &rarr;</a>
+    <div class="contact-form-actions"><button type="button" class="contact-cancel" id="contactCancel">Cancel</button><button type="submit" class="button button-primary" id="contactSubmit">Send message</button></div>
+  </form>
+</dialog>
+
 <footer class="site-footer">
 <div class="wrap footer-inner">
 <a class="brand" href="#top" aria-label="Swing Arm Studios home"><img decoding="async" src="public/swing-arm-5-clean-navy-tile.png" alt="" class="logo"><span class="brand-text" aria-hidden="true">SWING <span class="arm-word"><span class="orange-a">Λ</span>RM</span> <strong>STUDIOS</strong></span></a>

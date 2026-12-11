@@ -761,3 +761,56 @@ body{overflow-x:clip}
 .hero-visual .hero-phone-link:hover .phone-visit,.hero-visual .hero-phone-link:focus-visible .phone-visit{opacity:1;translate:0 0}
 @media(hover:none){.hero-visual .phone-visit{opacity:1;translate:none;font-size:.62rem;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.hero-visual .hero-phone-link,.hero-visual .phone-visit{transition:none!important}}
+
+/* Contact handoff: compact navy area and accessible, responsive dialog. */
+.section-contact{padding-top:58px;padding-bottom:58px}
+.section-contact .contact-inner{max-width:940px;margin-left:max(20px,calc((100% - 1160px)/2));margin-right:auto}
+.section-contact .contact-title{font-size:clamp(2.5rem,5.1vw,4.6rem);line-height:1.08}
+.section-contact .section-intro{max-width:630px;margin-top:17px;line-height:1.6}
+.section-contact .button{margin-top:25px}
+.site-footer{padding-top:32px;padding-bottom:32px}
+.site-footer .footer-services{margin-top:17px;margin-bottom:0}
+.contact-dialog{width:min(580px,calc(100vw - 28px));max-width:580px;max-height:min(92dvh,850px);margin:auto;
+  padding:0;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(245,139,50,.4);border-radius:18px;
+  background:#0b1b33;color:#f7f8fb;box-shadow:0 30px 100px rgba(0,0,0,.5)}
+.contact-dialog::backdrop{background:rgba(3,9,19,.78);backdrop-filter:blur(5px)}
+.contact-dialog-header{display:flex;gap:15px;align-items:start;justify-content:space-between;padding:26px 28px 15px}
+.contact-dialog-eyebrow{margin:0 0 8px;font-size:.66rem;letter-spacing:.18em;color:#ffad68;font-weight:800}
+.contact-dialog-header h2{margin:0;font-size:clamp(1.75rem,4.4vw,2.2rem);letter-spacing:-.035em}
+.contact-dialog-header p:last-child{margin:7px 0 0;font-size:.87rem;line-height:1.55;color:#bdcbe0}
+.contact-dialog-close{flex:none;display:grid;place-items:center;width:36px;height:36px;background:#172e4d;
+  color:#fff;border:1px solid #52708f;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.contact-form{padding:0 28px 27px}
+.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-form-grid label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:.78rem;font-weight:700}
+.contact-form-grid label>span[aria-hidden]{color:#ffb26f}
+.contact-form-grid .contact-optional{color:#acbed2;font-size:.72rem;font-weight:400}
+.contact-form-full{grid-column:1/-1}
+.contact-form-grid :is(input,select,textarea){width:100%;min-width:0;border:1px solid #526881;border-radius:8px;padding:11px 12px;
+  background:#0e2745;color:#fff;font:500 .9rem/1.4 Montserrat,system-ui,sans-serif}
+.contact-form-grid :is(input,select,textarea)::placeholder{color:#aab9cd;opacity:1}
+.contact-form-grid textarea{min-height:112px;resize:vertical}
+.contact-form-grid :is(input,select,textarea):focus-visible,.contact-dialog button:focus-visible,.contact-email-fallback:focus-visible{outline:3px solid #ffa95b;outline-offset:2px}
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden;pointer-events:none}
+.contact-form-status{font-size:.85rem;line-height:1.5;margin:15px 0 0}
+.contact-form-status:empty{display:none}
+.contact-form-status[data-state="error"]{color:#ffbd9b}
+.contact-form-status[data-state="success"]{color:#a6efc6}
+.contact-email-fallback{display:inline-block;margin-top:10px;font-size:.86rem;color:#ffb26f;font-weight:700}
+.contact-email-fallback[hidden]{display:none}
+.contact-form-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.contact-cancel{color:#d7e3f3;background:transparent;border:1px solid #526881;border-radius:999px;padding:11px 19px;cursor:pointer;font-weight:700}
+.contact-form-actions .button{margin:0;cursor:pointer;border:0}
+.contact-form-actions button[disabled]{opacity:.65;cursor:wait}
+@media(max-width:760px){
+  .section-contact{padding-top:44px;padding-bottom:46px}
+  .section-contact .contact-inner{margin-left:auto;margin-right:auto}
+  .section-contact .contact-title{font-size:clamp(2.45rem,10.6vw,3.8rem)}
+  .site-footer{padding-top:28px;padding-bottom:30px}
+  .contact-dialog-header{padding:22px 18px 13px}
+  .contact-form{padding:0 18px 22px}
+  .contact-form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .contact-form-grid label{grid-column:1}
+  .contact-form-grid textarea{min-height:95px}
+}
+@media(prefers-reduced-motion:reduce){.contact-dialog::backdrop{backdrop-filter:none}}
