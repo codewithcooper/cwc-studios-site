@@ -6,19 +6,26 @@
   var progress = document.querySelector(".scroll-progress");
   var howFill = document.getElementById("howFill");
   var howSection = document.getElementById("how");
+  var scrollPending = false;
   function onScroll() {
     var y = window.scrollY || 0;
     if (header) header.classList.toggle("scrolled", y > 40);
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
     if (howFill && howSection) {
       var r = howSection.getBoundingClientRect();
       var p = (window.innerHeight - r.top) / (r.height + window.innerHeight * 0.4);
       p = Math.max(0, Math.min(1, p));
-      howFill.style.width = (reduced ? 100 : p * 100) + "%";
+      howFill.style.transform = "scaleX(" + (reduced ? 1 : p) + ")";
     }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  function scheduleScroll() {
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(function () { scrollPending = false; onScroll(); });
+  }
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
   onScroll();
 
   var toggle = document.getElementById("navToggle");
@@ -72,7 +79,7 @@
       if (entry.target.hasAttribute("data-count")) animateCount(entry.target);
       entry.target.querySelectorAll(".stuck-bar").forEach(function (bar) {
         var fill = bar.querySelector("span");
-        if (fill) fill.style.width = bar.getAttribute("data-progress") + "%";
+        if (fill) fill.style.transform = "scaleX(" + (Number(bar.getAttribute("data-progress")) / 100) + ")";
       });
       io.unobserve(entry.target);
     });
@@ -85,6 +92,12 @@
   var stage = document.getElementById("launchStage");
   var widget = document.getElementById("finishWidget");
   var countdownFrame = null;
+  var launchInView = true;
+  var launchStartedAt = null;
+  var launchElapsed = 0;
+  var launchFrom = 0;
+  var launchDuration = 10000;
+  var countdownRunning = false;
   var smokeTimer = null;
   var previousValue = range ? Number(range.value) : 0;
   var autoCountdownHandled = false;
@@ -125,6 +138,7 @@
     }
   }
   function stopCountdown() {
+    countdownRunning = false;
     if (countdownFrame !== null) {
       cancelAnimationFrame(countdownFrame);
       countdownFrame = null;
@@ -182,24 +196,41 @@
       stopSmoke();
     }, 3000);
   }
-  function startCountdown(fromValue) {
-    stopCountdown();
-    stopSmoke();
-    var from = Math.max(0, Math.min(99.999, fromValue));
-    if (reduced) { setFinish(100); return; }
-    // Full countdown = 10,000 ms. Partial progress takes proportional time.
-    var duration = (100 - from) * 100;
-    var started = null;
-    setFinish(from);
+  function resumeCountdown() {
+    if (!countdownRunning || !launchInView || document.hidden || countdownFrame !== null) return;
+    launchStartedAt = null;
     function frame(timestamp) {
-      if (started === null) started = timestamp;
-      var progress = Math.min(1, (timestamp - started) / duration);
-      if (progress >= 1) { finishLaunch(); return; }
-      setFinish(from + (100 - from) * progress);
+      countdownFrame = null;
+      if (!countdownRunning || !launchInView || document.hidden) return;
+      if (launchStartedAt === null) launchStartedAt = timestamp;
+      var elapsed = Math.min(launchDuration, launchElapsed + timestamp - launchStartedAt);
+      if (elapsed >= launchDuration) { countdownRunning = false; finishLaunch(); return; }
+      setFinish(launchFrom + (100 - launchFrom) * elapsed / launchDuration);
       countdownFrame = requestAnimationFrame(frame);
     }
     countdownFrame = requestAnimationFrame(frame);
-
+  }
+  function pauseCountdown() {
+    if (countdownFrame !== null) {
+      cancelAnimationFrame(countdownFrame);
+      countdownFrame = null;
+    }
+    if (countdownRunning && launchStartedAt !== null) {
+      launchElapsed += performance.now() - launchStartedAt;
+      launchStartedAt = null;
+    }
+  }
+  function startCountdown(fromValue) {
+    stopCountdown();
+    stopSmoke();
+    launchFrom = Math.max(0, Math.min(99.999, fromValue));
+    if (reduced) { setFinish(100); return; }
+    launchDuration = (100 - launchFrom) * 100;
+    launchElapsed = 0;
+    launchStartedAt = null;
+    countdownRunning = true;
+    setFinish(launchFrom);
+    resumeCountdown();
   }
   if (range) {
     setFinish(Number(range.value) || 0);
@@ -207,7 +238,6 @@
       manualCountdownControl = true;
       showReplayButton(false);
       // Mouse, touch and keyboard interaction can interrupt the moving scene.
-      var before = previousValue;
       stopCountdown();
       stopSmoke();
       var selected = Number(range.value);
@@ -254,6 +284,18 @@
       }, { threshold: 0.2 });
       launchObserver.observe(widget);
     }
+  }
+
+  if (widget && !reduced && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      launchInView = entries[0].isIntersecting;
+      if (launchInView) resumeCountdown();
+      else pauseCountdown();
+    }, { rootMargin: "80px" }).observe(widget);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) pauseCountdown();
+      else resumeCountdown();
+    });
   }
 
   if (fine && !reduced) {
@@ -352,6 +394,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
+        visual.classList.toggle("motion-visible", inView);
         if (inView) start();
       }, { rootMargin: "140px" }).observe(hero);
     }
@@ -359,6 +402,16 @@
       if (!document.hidden && inView) start();
     });
     start();
+  }
+  // Suspend infinite decorative animations outside their viewport.
+  if ("IntersectionObserver" in window) {
+    var decorative = document.querySelectorAll(".marquee, .proof-grid, .hero-visual");
+    var decorativeObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("motion-visible", entry.isIntersecting);
+      });
+    }, { rootMargin: "100px" });
+    decorative.forEach(function (element) { decorativeObserver.observe(element); });
   }
 }})();
 
@@ -390,6 +443,8 @@
     var nav = document.getElementById("mainNav");
     var toggle = document.getElementById("navToggle");
     if (nav) nav.classList.remove("open");
+    var header = document.getElementById("siteHeader");
+    if (header) header.classList.remove("menu-open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
   }
   function closeContact() { if (dialog.open) dialog.close(); }
