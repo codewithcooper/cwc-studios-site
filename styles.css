@@ -295,3 +295,30 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.02;margin:0}
 .burst span{box-shadow:none}
 @media (max-width:1020px){.section{padding:88px 0}.hero-inner{padding:144px 0 84px;gap:48px}.about-inner{gap:48px}}
 @media (max-width:760px){.section{padding:72px 0}.hero-inner{padding:118px 0 64px}.card,.offer-card,.proof-card,.price-card{padding:26px}.secondary-band{padding:24px}.finish-widget{padding:22px}}
+:root{--muted:#9fb0c6}
+.marquee i{color:#4fc9ba}
+.chip-live{background:#3ec9b8;color:#06302a}
+.chip-review{background:linear-gradient(120deg,#f26d54,#d94f38)}
+.float-chip{box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.ownership-strip{background:linear-gradient(120deg,#0d2a52,#102f55);border-block:1px solid rgba(79,201,186,.20);padding:64px 0}
+.ownership-grid{gap:40px}
+.ownership-grid div{border-left-color:rgba(255,255,255,.14)}
+.ownership-grid p{color:#b8c9dc}
+.section-ink{background:radial-gradient(900px 540px at 90% 0%,rgba(36,86,214,.20),transparent 58%),linear-gradient(160deg,#08172c,var(--navy))}
+.section-navy{background:radial-gradient(900px 540px at 90% 0%,rgba(28,179,162,.13),transparent 58%),linear-gradient(160deg,var(--navy),#08172c)}
+.cards{margin-top:64px}
+.problem-card{border-color:#dde6f0;box-shadow:0 10px 30px rgba(10,30,60,.06)}
+.problem-card:hover{box-shadow:0 20px 44px rgba(36,86,214,.12)}
+.card-num{-webkit-text-stroke-color:var(--cobalt)}
+.cards .problem-card:nth-child(2) .card-num{-webkit-text-stroke-color:var(--cobalt-light)}
+.cards .problem-card:nth-child(3) .card-num{-webkit-text-stroke-color:var(--teal)}
+.stuck-bar span{background:linear-gradient(90deg,var(--cobalt),var(--teal))}
+.offer-grid{margin-top:64px}
+.offer-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);box-shadow:none}
+.offer-card:hover{border-color:rgba(79,201,186,.38);box-shadow:0 20px 46px rgba(0,0,0,.24)}
+.offer-featured{background:linear-gradient(165deg,rgba(36,86,214,.20),rgba(28,179,162,.08));border-color:rgba(79,201,186,.42)}
+.offer-featured::before,.offer-teal::before{background:linear-gradient(90deg,var(--cobalt),var(--teal))}
+.offer-tag{color:#7fe0d4;border-color:rgba(79,201,186,.45)}
+.tag-coral{color:#7fe0d4;border-color:rgba(79,201,186,.45)}
+.price{color:var(--muted)}
+@media (max-width:760px){.ownership-strip{padding:48px 0}}
