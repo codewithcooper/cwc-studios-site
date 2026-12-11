@@ -3,11 +3,11 @@
 > Swing Arm Studios, part of Convergent Consulting Group, LLC. Brian Cooper is an AI-assisted product builder in Fort Myers, Southwest Florida, working remotely. Swing Arm Studios helps small businesses get apps across the launch, from first concept or wherever a build got stuck, through launch and ongoing care.
 
 ## Services
-- [AI app development for small businesses](https://cwc-studios-site.vercel.app/ai-app-development-small-business/)
-- [Finish a stuck or unfinished app](https://cwc-studios-site.vercel.app/finish-stuck-app/)
-- [Custom small business websites that can grow into apps](https://cwc-studios-site.vercel.app/small-business-websites/)
-- [App developer in Fort Myers and Southwest Florida](https://cwc-studios-site.vercel.app/app-developer-fort-myers/)
-- [Kajabi setup, church and ministry apps](https://cwc-studios-site.vercel.app/kajabi-and-ministry-apps/)
+- [AI app development for small businesses](https://www.swingarmstudios.com/ai-app-development-small-business/)
+- [Finish a stuck or unfinished app](https://www.swingarmstudios.com/finish-stuck-app/)
+- [Custom small business websites that can grow into apps](https://www.swingarmstudios.com/small-business-websites/)
+- [App developer in Fort Myers and Southwest Florida](https://www.swingarmstudios.com/app-developer-fort-myers/)
+- [Kajabi setup, church and ministry apps](https://www.swingarmstudios.com/kajabi-and-ministry-apps/)
 
 ## Proof
 - Project 326 is live on the Apple App Store and Google Play with paying subscribers: https://project326.io/
@@ -20,4 +20,4 @@
 - Care plans start at $60 per month.
 
 ## Contact
-Use the contact section on the home page: https://cwc-studios-site.vercel.app/#contact
+Use the contact section on the home page: https://www.swingarmstudios.com/#contact
