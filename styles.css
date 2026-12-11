@@ -492,15 +492,15 @@ body{overflow-x:clip}
   .section-about .about-badge span{font-size:.78rem}
 }
 
-/* Ten-second liftoff sequence: restrained exhaust smoke at T-0 only. */
+/* T-0 exhaust: a visible, contained gray-white plume behind the rocket.
+   Animation uses no layout-sized elements and resets with the existing JS. */
 .launch-smoke{
   position:absolute;
   left:50%;
-  bottom:6px;
-  width:min(180px,85%);
-  height:84px;
+  bottom:8px;
+  width:min(300px,100%);
+  height:126px;
   transform:translateX(-50%);
-  overflow:visible;
   pointer-events:none;
   z-index:4;
   opacity:0;
@@ -509,31 +509,39 @@ body{overflow-x:clip}
   position:absolute;
   left:50%;
   bottom:0;
-  width:32px;
-  height:21px;
+  width:49px;
+  height:38px;
   border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(240,244,249,.75) 0%,rgba(182,194,210,.52) 42%,rgba(150,165,186,0) 75%);
-  filter:blur(3px);
+  background:radial-gradient(ellipse at 50% 50%,rgba(249,251,255,.98) 0%,rgba(224,231,239,.91) 28%,rgba(167,182,201,.76) 57%,rgba(140,157,178,0) 82%);
+  filter:blur(3.5px);
   opacity:0;
-  transform:translate(-50%,0) scale(.35);
+  transform:translate(-50%,0) scale(.4);
+  will-change:transform,opacity;
 }
-.launch-smoke span:nth-child(1){--smoke-x:-53px;--smoke-y:-8px;--smoke-size:2.4;animation-delay:0s}
-.launch-smoke span:nth-child(2){--smoke-x:49px;--smoke-y:-6px;--smoke-size:2.1;animation-delay:.11s}
-.launch-smoke span:nth-child(3){--smoke-x:-30px;--smoke-y:-31px;--smoke-size:2.6;animation-delay:.22s}
-.launch-smoke span:nth-child(4){--smoke-x:36px;--smoke-y:-24px;--smoke-size:2.3;animation-delay:.31s}
-.launch-smoke span:nth-child(5){--smoke-x:-72px;--smoke-y:-15px;--smoke-size:2.7;animation-delay:.42s}
-.launch-smoke span:nth-child(6){--smoke-x:69px;--smoke-y:-16px;--smoke-size:2.5;animation-delay:.53s}
+.launch-smoke span:nth-child(1){--x:-65px;--y:-21px;--size:2.7;--delay:0s}
+.launch-smoke span:nth-child(2){--x:62px;--y:-25px;--size:2.75;--delay:.08s}
+.launch-smoke span:nth-child(3){--x:-41px;--y:-64px;--size:2.6;--delay:.19s}
+.launch-smoke span:nth-child(4){--x:44px;--y:-61px;--size:2.6;--delay:.28s}
+.launch-smoke span:nth-child(5){--x:-105px;--y:-27px;--size:2.9;--delay:.36s}
+.launch-smoke span:nth-child(6){--x:103px;--y:-30px;--size:2.85;--delay:.44s}
+.launch-smoke span:nth-child(7){--x:0px;--y:-91px;--size:2.7;--delay:.54s}
+.launch-smoke span:nth-child(8){--x:-78px;--y:-74px;--size:2.45;--delay:.66s}
+.launch-smoke span:nth-child(9){--x:80px;--y:-76px;--size:2.4;--delay:.76s}
 .launch-stage.smoke-active .launch-smoke{opacity:1}
-.launch-stage.smoke-active .launch-smoke span{animation:launchExhaust 1.85s ease-out both}
-@keyframes launchExhaust{
-  0%{opacity:0;transform:translate(-50%,5px) scale(.35)}
-  15%{opacity:.9}
-  55%{opacity:.55}
-  100%{opacity:0;transform:translate(calc(-50% + var(--smoke-x)),var(--smoke-y)) scale(var(--smoke-size))}
+.launch-stage.smoke-active .launch-smoke span{
+  animation:launchExhaustVisible 2.1s cubic-bezier(.12,.58,.25,1) both;
+  animation-delay:var(--delay);
+}
+@keyframes launchExhaustVisible{
+  0%{opacity:0;transform:translate(-50%,7px) scale(.4)}
+  9%{opacity:.93}
+  32%{opacity:.94}
+  70%{opacity:.63}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),var(--y)) scale(var(--size))}
 }
 @media(max-width:760px){
-  .launch-smoke{width:min(150px,80%);height:70px}
-  .launch-smoke span{width:27px;height:19px}
+  .launch-smoke{width:min(245px,100%);height:114px}
+  .launch-smoke span{width:44px;height:34px;filter:blur(3px)}
 }
 @media(prefers-reduced-motion:reduce){
   .launch-smoke,.launch-stage.smoke-active .launch-smoke{display:none!important}

@@ -127,7 +127,7 @@
     smokeTimer = setTimeout(function () {
       stage.classList.remove("smoke-active");
       smokeTimer = null;
-    }, 2600);
+    }, 3000);
   }
   function launch() {
     stopCountdown();
