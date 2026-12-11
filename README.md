@@ -15,10 +15,10 @@ Open `index.html` in a browser, or serve the folder with any static file server.
 ## Files
 
 - `index.html`: page content and structure.
-- `styles.css`: black, white, and cobalt blue (#0031FD) styling.
+- `styles.css`: navy and orange styling, with Montserrat typography.
 - `public/swing-arm-5-clean-navy-tile.png`: Swing Arm Studios logo, used in the site header.
 - `public/brian-cooper.jpg`: photo of Brian Cooper, used in the About section.
 
 ## Placeholder
 
-- Contact email is `hello@cwcstudios.example`, clearly marked as a placeholder in the Contact section. Professional email on the studio domain is not set up yet, so replace this address when it is ready.
+- Contact currently directs to GitHub; no studio domain or email address has been established.
