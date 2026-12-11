@@ -1,6 +1,6 @@
-# CWC Studios
+# Swing Arm Studios
 
-> Code With Cooper Studios, part of Convergent Consulting Group, LLC. Brian Cooper is an AI-assisted product builder in Fort Myers, Southwest Florida, working remotely. CWC Studios helps small businesses get apps across the finish line, from first concept or wherever a build got stuck, through launch and ongoing care.
+> Swing Arm Studios, part of Convergent Consulting Group, LLC. Brian Cooper is an AI-assisted product builder in Fort Myers, Southwest Florida, working remotely. Swing Arm Studios helps small businesses get apps across the launch, from first concept or wherever a build got stuck, through launch and ongoing care.
 
 ## Services
 - [AI app development for small businesses](https://cwc-studios-site.vercel.app/ai-app-development-small-business/)
@@ -12,7 +12,7 @@
 ## Proof
 - Project 326 is live on the Apple App Store and Google Play with paying subscribers: https://project326.io/
 - Dawn Conwell Studios store is live at https://dawnconwellart.com/ and its iOS app launched December 10, 2026: https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046. Google Play is in progress.
-- InSeason is in development with a pilot underway, not launched yet.
+- InSeason is in development for a January 2027 soccer pilot, not launched yet.
 
 ## Pricing
 - Existing-build review: $300.

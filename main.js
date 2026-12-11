@@ -63,64 +63,180 @@
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
   var range = document.getElementById("finishRange");
-  var fill = document.getElementById("finishFill");
-  var dot = document.getElementById("finishDot");
   var status = document.getElementById("finishStatus");
-  var go = document.getElementById("finishGo");
-  var burst = document.getElementById("burst");
-  function labelFor(v) {
-    if (v >= 100) return "100% LIVE. Shipped.";
-    if (v >= 85) return v + "% and almost there";
-    if (v >= 55) return v + "% and stuck";
-    if (v >= 25) return v + "% prototype";
-    if (v > 0) return v + "% and just an idea";
-    return "0% and just an idea";
+  var reset = document.getElementById("finishReset");
+  var stage = document.getElementById("launchStage");
+  var widget = document.getElementById("finishWidget");
+  var countdownFrame = null;
+  var smokeTimer = null;
+  var previousValue = range ? Number(range.value) : 0;
+  var autoCountdownHandled = false;
+  var manualCountdownControl = false;
+  var replayReady = false;
+  function showReplayButton(ready) {
+    replayReady = ready;
+    if (!reset) return;
+    reset.textContent = ready ? "↻ Launch again" : "Reset";
+    reset.setAttribute("aria-label", ready ? "Launch the countdown again" : "Reset the countdown");
   }
-  function setFinish(v) {
-    v = Math.max(0, Math.min(100, Math.round(v)));
-    if (range) range.value = v;
-    if (fill) fill.style.width = v + "%";
-    if (dot) dot.style.left = v + "%";
-    if (status) status.textContent = labelFor(v);
-    if (go) go.textContent = v >= 100 ? "That is the job. Let us do yours" : "Take it to live";
+
+  // One second per ten slider units; the visual scene renders every frame.
+  // Only the text is rounded up to whole T-minus seconds.
+  function secondsLeft(v) {
+    return Math.max(0, Math.ceil((100 - v) / 10 - 0.000001));
+  }
+  var processDetail = document.getElementById("finishProcessDetail");
+  // Checkpoints start at T-10, -08, -06, -04, -02 and -00.
+  // Odd-numbered seconds retain the most recent checkpoint.
+  function checkpointFor(v) {
+    var seconds = secondsLeft(v);
+    if (seconds >= 9) return { title: "Idea", detail: "Scope call with Brian: tell us what your app needs to do." };
+    if (seconds >= 7) return { title: "Plan & price", detail: "Agree on scope, price, and milestones before work begins." };
+    if (seconds >= 5) return { title: "Design", detail: "Review and approve the look and feel together." };
+    if (seconds >= 3) return { title: "Build", detail: "Watch your app take shape through approved milestones." };
+    if (seconds >= 1) return { title: "Test together", detail: "Review the app with Brian and work through fixes." };
+    return { title: "Liftoff — swing arm clear", detail: "Launch and handoff, with your accounts and code." };
+  }
+  function labelFor(v) {
+    return "T-00:00:" + String(secondsLeft(v)).padStart(2, "0") + " · " + checkpointFor(v).title;
+  }
+  function stopSmoke() {
+    if (smokeTimer !== null) { clearTimeout(smokeTimer); smokeTimer = null; }
+    if (stage) {
+      stage.classList.remove("smoke-active", "smoke-liftoff");
+      stage.style.setProperty("--smoke-intensity", "0");
+    }
+  }
+  function stopCountdown() {
+    if (countdownFrame !== null) {
+      cancelAnimationFrame(countdownFrame);
+      countdownFrame = null;
+    }
+  }
+  function setFinish(value) {
+    var v = Math.max(0, Math.min(100, value));
+    if (range) {
+      range.value = String(v);
+      range.setAttribute("aria-valuetext", labelFor(v));
+    }
+    if (range) range.style.setProperty("--countdown-progress", v + "%");
+    if (status) {
+      var checkpoint = "T−" + String(secondsLeft(v)).padStart(2, "0") + " · " + checkpointFor(v).title.toUpperCase();
+      if (status.textContent !== checkpoint) status.textContent = checkpoint;
+    }
+    if (processDetail) {
+      var detail = checkpointFor(v).detail;
+      if (processDetail.textContent !== detail) processDetail.textContent = detail;
+    }
+    if (stage) {
+      // Detach gradually over the last two real seconds.
+      stage.style.setProperty("--release", Math.max(0, Math.min(1, (v - 80) / 20)).toFixed(4));
+      // Accelerate through the final second; by T-00 the A is above
+      // the clipped launch window. Scrubbing backwards returns it to the pad.
+      // Reduced-motion users see the static rocket without a fly-off.
+      var liftoffProgress = Math.max(0, Math.min(1, (v - 90) / 10));
+      stage.style.setProperty("--lift", (reduced ? 0 : Math.pow(liftoffProgress, 3)).toFixed(4));
+      var caption = stage.querySelector(".launch-caption");
+      if (caption) caption.textContent = v >= 100 ? "CLEAR / LIFTOFF" :
+        v >= 90 ? "SWING ARM / CLEARING" : "SWING ARM / READY";
+      if (!reduced && v >= 30 && v < 100) {
+        stage.classList.add("smoke-active");
+        stage.classList.remove("smoke-liftoff");
+        // Gentle steam at T-7, increasing continuously to the full plume at T-0.
+        stage.style.setProperty("--smoke-intensity",
+          (0.18 + 0.82 * (v - 30) / 70).toFixed(4));
+      } else if (v < 30 || reduced) {
+        stage.classList.remove("smoke-active", "smoke-liftoff");
+        stage.style.setProperty("--smoke-intensity", "0");
+      }
+    }
+    if (widget) widget.classList.toggle("is-launched", v >= 100);
+
+    previousValue = v;
+  }
+  function finishLaunch() {
+    stopCountdown();
+    setFinish(100);
+    if (reduced || !stage) return;
+    stage.classList.add("smoke-active", "smoke-liftoff");
+    stage.style.setProperty("--smoke-intensity", "1");
+    if (smokeTimer !== null) clearTimeout(smokeTimer);
+    smokeTimer = setTimeout(function () {
+      stopSmoke();
+    }, 3000);
+  }
+  function startCountdown(fromValue) {
+    stopCountdown();
+    stopSmoke();
+    var from = Math.max(0, Math.min(99.999, fromValue));
+    if (reduced) { setFinish(100); return; }
+    // Full countdown = 10,000 ms. Partial progress takes proportional time.
+    var duration = (100 - from) * 100;
+    var started = null;
+    setFinish(from);
+    function frame(timestamp) {
+      if (started === null) started = timestamp;
+      var progress = Math.min(1, (timestamp - started) / duration);
+      if (progress >= 1) { finishLaunch(); return; }
+      setFinish(from + (100 - from) * progress);
+      countdownFrame = requestAnimationFrame(frame);
+    }
+    countdownFrame = requestAnimationFrame(frame);
+
   }
   if (range) {
-    setFinish(parseInt(range.value, 10) || 70);
-    range.addEventListener("input", function () { setFinish(parseInt(range.value, 10) || 0); });
-  }
-  function celebrate() {
-    if (!burst || reduced) return;
-    burst.innerHTML = "";
-    var colors = ["#6b93e8", "#2ec4b2", "#2456d6", "#ffffff", "#f26d54"];
-    for (var i = 0; i < 36; i++) {
-      var s = document.createElement("i");
-      s.style.background = colors[i % colors.length];
-      s.style.setProperty("--x", (Math.random() * 280 - 140) + "px");
-      s.style.setProperty("--y", (Math.random() * -220 - 30) + "px");
-      s.style.animationDelay = (Math.random() * 0.18) + "s";
-      burst.appendChild(s);
-    }
-    burst.classList.remove("go");
-    void burst.offsetWidth;
-    burst.classList.add("go");
-  }
-  if (go && range) {
-    go.addEventListener("click", function () {
-      if (parseInt(range.value, 10) >= 100) {
-        document.getElementById("contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-        return;
-      }
-      if (reduced) { setFinish(100); return; }
-      var from = parseInt(range.value, 10) || 0, start = null, dur = 1500;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min(1, (ts - start) / dur);
-        var eased = 1 - Math.pow(1 - p, 4);
-        setFinish(from + (100 - from) * eased);
-        if (p < 1) requestAnimationFrame(step); else celebrate();
-      }
-      requestAnimationFrame(step);
+    setFinish(Number(range.value) || 0);
+    range.addEventListener("input", function () {
+      manualCountdownControl = true;
+      showReplayButton(false);
+      // Mouse, touch and keyboard interaction can interrupt the moving scene.
+      var before = previousValue;
+      stopCountdown();
+      stopSmoke();
+      var selected = Number(range.value);
+      if (selected >= 100) {
+        // A manual scrub to T-00 completes liftoff immediately; Reset or
+        // dragging backwards brings the rocket back onto the pad.
+        finishLaunch();
+      } else setFinish(selected);
     });
+  }
+  if (reset && range) {
+    showReplayButton(false);
+    reset.addEventListener("click", function () {
+      manualCountdownControl = true;
+      if (replayReady) {
+        // Secondary action replays the rocket; the orange Launch still goes to contact.
+        showReplayButton(false);
+        startCountdown(0);
+      } else {
+        stopCountdown();
+        stopSmoke();
+        setFinish(0);
+        showReplayButton(true);
+      }
+    });
+  }
+
+  // Begin the full client journey only on its first entrance into view.
+  // Scrolling remains entirely native; manual controls always win.
+  if (widget && range) {
+    if (reduced) {
+      setFinish(100); // Static final state, without smoke or a timed auto-run.
+    } else if ("IntersectionObserver" in window) {
+      var launchObserver = new IntersectionObserver(function (entries) {
+        if (autoCountdownHandled || manualCountdownControl) {
+          launchObserver.disconnect();
+          return;
+        }
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          autoCountdownHandled = true;
+          launchObserver.disconnect();
+          startCountdown(0);
+        }
+      }, { threshold: 0.2 });
+      launchObserver.observe(widget);
+    }
   }
 
   if (fine && !reduced) {
@@ -148,6 +264,7 @@
   var visual = document.querySelector(".hero-visual");
   var frontPhone = document.querySelector(".phone-front");
   var backPhone = document.querySelector(".phone-back");
+  var dawnPhone = document.querySelector(".phone-dawn");
   if (hero && visual && frontPhone && backPhone && !reduced) {
     visual.classList.add("motion-live");
     var layers = Array.prototype.slice.call(hero.querySelectorAll("[data-parallax]"));
@@ -190,6 +307,17 @@
         " rotate(" + (-6.5 + Math.sin(t * 0.55 + 2.2) * 1.7 - curX * 2 + curScroll * 2.4).toFixed(2) + "deg)" +
         " rotateY(" + (11.5 - curX * 9.5 + Math.sin(t * 0.66 + 1.8) * 3.6 - curScroll * 6).toFixed(2) + "deg)" +
         " rotateX(" + (3 + curY * 6 + Math.cos(t * 0.8 + 2.6) * 1.8).toFixed(2) + "deg)";
+      if (dawnPhone) {
+        // Third app phone moves on a distinct, subdued phase; it stays
+        // within the hero visual rather than drifting toward the copy.
+        var dx = (Math.sin(t * 0.81 + 1.8) * 7 + curX * 13 - curScroll * 9) * amp;
+        var dy = (Math.sin(t * 0.94 + 2.7) * 13 - curY * 10 - curScroll * 24) * amp;
+        dawnPhone.style.transform =
+          "translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0)" +
+          " rotate(" + (8 + Math.sin(t * 0.58 + 1.1) * 1.5 + curX * 1.4).toFixed(2) + "deg)" +
+          " rotateY(" + (9 - curX * 6).toFixed(2) + "deg)" +
+          " rotateX(" + (2 + curY * 4).toFixed(2) + "deg)";
+      }
       layers.forEach(function (el) {
         var depth = parseFloat(el.getAttribute("data-parallax")) || 0;
         var lx = curX * depth * amp;
