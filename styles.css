@@ -547,3 +547,12 @@ body{overflow-x:clip}
   .launch-smoke,.launch-stage.smoke-active .launch-smoke{display:none!important}
   .launch-stage.smoke-active .launch-smoke span{animation:none!important}
 }
+
+/* Shared responsive gutters: keep page content inset while bands remain full bleed.
+   Explicitly restore hero padding after the earlier .hero-inner shorthand reset. */
+.wrap{width:100%;max-width:1240px;padding-left:20px;padding-right:20px}
+.hero-inner{padding-left:20px;padding-right:20px}
+@media(min-width:700px){
+  .wrap{padding-left:32px;padding-right:32px}
+  .hero-inner{padding-left:32px;padding-right:32px}
+}
