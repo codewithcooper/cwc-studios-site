@@ -728,7 +728,14 @@ body{overflow-x:clip}
 
 /* Problem cards: solid navy numbering in every column, including 03.
    Shared card flow keeps progress bars aligned when text wraps. */
-.problem-cards{align-items:stretch}
+.problem-cards{align-items:stretch;grid-auto-rows:1fr}
 .problem-cards .problem-card{display:flex;flex-direction:column;min-width:0;height:100%}
 .problem-cards .problem-card .card-num{color:var(--cobalt);-webkit-text-stroke:0;text-shadow:none}
-.problem-cards .problem-card .stuck-bar{margin-top:auto;padding-top:26px}
+.problem-cards .problem-card .stuck-bar{
+  margin-top:auto;padding-top:26px;display:grid;
+  grid-template-rows:12px minmax(3.6em,auto);row-gap:10px
+}
+.problem-cards .problem-card .stuck-bar span{height:12px}
+.problem-cards .problem-card .stuck-bar label{
+  margin:0;line-height:1.2;align-self:start;min-width:0;overflow-wrap:anywhere
+}
