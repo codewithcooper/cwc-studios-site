@@ -1082,6 +1082,6 @@ body{overflow-x:clip}
 #proof .proof-grid .proof-card:nth-child(4){border:1px dashed rgba(245,178,107,.55);background:rgba(8,20,38,.55)}
 #proof .proof-grid .proof-card:nth-child(4) img{filter:saturate(.65) brightness(.82)}
 #proof .proof-grid .proof-card:nth-child(4) h3{font-size:1.35rem}
-.proof-website-shot{object-fit:contain;background:#fff}
+#proof .proof-grid .proof-card img.proof-website-shot{object-fit:contain;background:#fff}
 @media(max-width:1020px){#proof .proof-grid .proof-card:nth-child(3){grid-column:auto}}
 @media(max-width:760px){#proof .proof-grid{grid-template-columns:1fr}}
