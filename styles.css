@@ -1046,3 +1046,30 @@ body{overflow-x:clip}
    properties are compositor transforms and reverse on upward scrolling. */
 .how-flag{will-change:auto}
 @media(prefers-reduced-motion:reduce){.how-fill{transform:scaleX(1)!important}.how-flag{transform:translateY(-54%)!important}}
+/* Preview: hero proof line, labeled phones, weighted proof, stable countdown. */
+.hero-proof{margin:18px 0 0;max-width:34rem;color:#dbe7f5;font-size:.98rem;line-height:1.55}
+.hero-proof strong{color:#fff}
+.hero-proof span{color:#f5b26b}
+.phone-visit{max-width:calc(100% - 24px);white-space:nowrap;font-size:.72rem}
+.phone-visit--pilot{background:rgba(8,20,38,.86);color:#f5b26b}
+.hero-visual .phone-back img{filter:saturate(.72) brightness(.86)}
+.proof-grid{grid-template-columns:1.12fr 1.12fr .76fr;align-items:stretch}
+.proof-grid .proof-card:nth-child(-n+2){border-top:3px solid #ff8a3d}
+.proof-grid .proof-card:nth-child(3){border:1px dashed rgba(245,178,107,.55);background:rgba(8,20,38,.55)}
+.proof-grid .proof-card:nth-child(3) img{filter:saturate(.65) brightness(.82)}
+.proof-grid .proof-card:nth-child(3) h3{font-size:1.35rem}
+.proof-points{display:block;margin-top:10px;color:#f5b26b;font-size:.82rem;font-weight:700;line-height:1.45}
+.countdown-widget{margin-top:26px}
+.countdown-widget .launch-stage{height:124px}
+.countdown-widget .lambda-rocket{font-size:72px}
+.countdown-widget .launch-tower{height:96px}
+/* Reserve the checkpoint row height so TEST TOGETHER (T-2) and liftoff cannot wrap the widget taller and jolt the page. */
+.countdown-widget .mission-step{flex-wrap:nowrap;min-height:38px}
+.countdown-widget .mission-step .finish-status{white-space:nowrap}
+@media(max-width:1020px){.proof-grid{grid-template-columns:1fr 1fr}.proof-grid .proof-card:nth-child(3){grid-column:1/-1}}
+@media(max-width:760px){.proof-grid{grid-template-columns:1fr}.phone-visit{font-size:.66rem}.countdown-widget .mission-step{flex-wrap:wrap;align-content:flex-start;min-height:64px}.countdown-widget .mission-step .finish-status{white-space:normal;font-size:.8rem;letter-spacing:0}}
+@media(max-width:420px){.countdown-widget .mission-step .finish-status{font-size:.72rem}}
+
+.hero-title{font-size:clamp(3.4rem,5.2vw,4.9rem);line-height:.98}
+.hero-visual .phone-visit{opacity:1;transform:translate(-50%,0)}
+.hero-visual .phone-back .phone-visit{bottom:auto;top:14px}
