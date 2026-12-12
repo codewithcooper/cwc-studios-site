@@ -1073,3 +1073,15 @@ body{overflow-x:clip}
 .hero-title{font-size:clamp(3.4rem,5.2vw,4.9rem);line-height:.98}
 .hero-visual .phone-visit{opacity:1;transform:translate(-50%,0)}
 .hero-visual .phone-back .phone-visit{bottom:auto;top:14px}
+/* Proof by type: SaaS, app, website, pilot. */
+#proof .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#proof .proof-grid .proof-card:nth-child(-n+3){border-top:3px solid #ff8a3d}
+#proof .proof-grid .proof-card:nth-child(3){border:1px solid rgba(255,255,255,.14);border-top:3px solid #ff8a3d;background:rgba(255,255,255,.04)}
+#proof .proof-grid .proof-card:nth-child(3) img{filter:none}
+#proof .proof-grid .proof-card:nth-child(3) h3{font-size:1.75rem}
+#proof .proof-grid .proof-card:nth-child(4){border:1px dashed rgba(245,178,107,.55);background:rgba(8,20,38,.55)}
+#proof .proof-grid .proof-card:nth-child(4) img{filter:saturate(.65) brightness(.82)}
+#proof .proof-grid .proof-card:nth-child(4) h3{font-size:1.35rem}
+.proof-website-shot{object-fit:contain;background:#fff}
+@media(max-width:1020px){#proof .proof-grid .proof-card:nth-child(3){grid-column:auto}}
+@media(max-width:760px){#proof .proof-grid{grid-template-columns:1fr}}
