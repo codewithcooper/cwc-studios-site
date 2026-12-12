@@ -1128,3 +1128,36 @@ body{overflow-x:clip}
 @keyframes hero-float-center{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes hero-float-right{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
 
+/* Four compact hero floaters: InSeason, Project 3|26, Dawn, and Firstsong. */
+.hero-visual{min-height:0;height:auto;aspect-ratio:4/3}
+.hero-visual .phone{padding:8px;border-radius:26px}
+.hero-visual .phone-screen{border-radius:20px}
+.hero-visual .phone-notch{width:42%;height:15px}
+.hero-visual .phone-back{left:0;right:auto;top:15%;width:28%;z-index:1;transform:rotate(-3deg);animation:hero-float-four-a 8s ease-in-out infinite}
+.hero-visual .phone-front{left:24%;right:auto;top:4%;width:28%;z-index:3;transform:rotate(-1deg);animation:hero-float-four-b 7s ease-in-out infinite}
+.hero-visual .phone-dawn{left:48%;right:auto;top:15%;width:28%;z-index:2;transform:rotate(1deg);animation:hero-float-four-c 8.5s ease-in-out infinite}
+.hero-visual .phone-firstsong{left:72%;right:auto;top:4%;width:28%;z-index:4;transform:rotate(3deg);animation:hero-float-four-d 9s ease-in-out infinite;box-shadow:0 16px 36px rgba(0,0,0,.29),inset 0 0 0 1px rgba(255,255,255,.08)}
+.hero-visual .phone:hover,.hero-visual .phone:focus-visible{z-index:6}
+.hero-visual .phone .phone-visit{left:50%;right:auto;top:auto;bottom:10px;width:auto;max-width:calc(100% - 12px);opacity:1;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:.68rem;line-height:1.2;padding:6px 10px;border-radius:999px}
+.hero-visual .screen-firstsong{background:#050505}
+.hero-visual .firstsong-shot{animation:none;object-position:top center;background:#050505;filter:none}
+.hero-visual.motion-offscreen .phone{animation-play-state:paused}
+@keyframes hero-float-four-a{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-5px)}}
+@keyframes hero-float-four-b{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-6px)}}
+@keyframes hero-float-four-c{0%,100%{transform:rotate(1deg) translateY(0)}50%{transform:rotate(1deg) translateY(-5px)}}
+@keyframes hero-float-four-d{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+@media (max-width:1020px){.hero-visual{max-width:560px;margin:0 auto}}
+@media (max-width:760px){
+.hero-visual{height:min(218px,56vw);max-width:430px;margin:4px auto 0;aspect-ratio:auto}
+.hero-visual .phone{padding:5px;border-radius:18px}
+.hero-visual .phone-screen{border-radius:14px}
+.hero-visual .phone-notch{width:40%;height:10px}
+.hero-visual .phone-back{left:0;top:12%;width:23.5%}
+.hero-visual .phone-front{left:25.5%;top:2%;width:23.5%}
+.hero-visual .phone-dawn{left:51%;top:12%;width:23.5%}
+.hero-visual .phone-firstsong{left:76.5%;top:2%;width:23.5%}
+.hero-visual .phone .phone-visit{left:3px;right:3px;bottom:5px;max-width:none;transform:none;font-size:.54rem;padding:4px 2px;border-radius:8px}
+}
+@media (prefers-reduced-motion:reduce){.hero-visual .phone{animation:none!important}}
+
+
