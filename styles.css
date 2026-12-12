@@ -563,7 +563,7 @@ body{overflow-x:clip}
 .finish-reset{margin-top:16px;padding:12px 18px;color:#f3f5fa;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;font:700 .9rem Montserrat,system-ui,sans-serif;cursor:pointer}
 .finish-reset:hover,.finish-reset:focus-visible{border-color:#f58b32;color:#ffb26f}
 
-/* Three real app screens in the hero: InSeason, Project 326 and Dawn.
+/* Three real app screens in the hero: InSeason, Project 3|26 and Dawn.
    Keep every frame inside the art column; the headline/countdown stay clear. */
 .hero-visual{min-height:650px;overflow:clip;isolation:isolate}
 .hero-visual .phone-back{width:225px;left:0;right:auto;top:155px;z-index:1}

@@ -18,7 +18,7 @@ The route `POST /api/contact` is deployed with validation, honeypot and origin c
 
 ## Durable storage (optional but recommended before email activation)
 
-Use a **dedicated Swing Arm Supabase project**, *not* Project 326 or Dawn's database. Run `docs/contact-submissions.sql` in that project. Then set:
+Use a **dedicated Swing Arm Supabase project**, *not* Project 3|26 or Dawn's database. Run `docs/contact-submissions.sql` in that project. Then set:
 
 - `CONTACT_SUPABASE_URL`: the project's REST base URL, e.g. `https://<project-ref>.supabase.co`.
 - `CONTACT_SUPABASE_SERVICE_ROLE_KEY`: a server-only secret/service-role key.

@@ -11,7 +11,7 @@
 - [App and website maintenance and care](https://www.swingarmstudios.com/app-maintenance-and-care/) — updates, fixes and scoped small improvements after launch.
 
 ## Verified project status as described on the site (December 2026)
-- Project 326: live on Apple App Store and Google Play with paying subscribers: https://project326.io/
+- Project 3|26: live on Apple App Store and Google Play with paying subscribers: https://project326.io/
 - Dawn Conwell Studios: online store live at https://dawnconwellart.com/ and iOS app launched December 10, 2026: https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046. Google Play in progress.
 - InSeason: in development for a January 2027 soccer pilot; not yet launched.
 
