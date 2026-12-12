@@ -1,6 +1,6 @@
 # Swing Arm Studios
 
-> Swing Arm Studios is part of Convergent Consulting Group, LLC. Brian Cooper personally helps small businesses and founders finish stalled or AI-built apps or build the first version, with code, accounts, data, and customers in the client's name. Based in Fort Myers, Southwest Florida, and available to work remotely. No public walk-in address is listed.
+> Swing Arm Studios is part of Convergent Consulting Group, LLC. Brian Cooper turns ideas from small businesses and founders into real apps, websites, and SaaS, and can also finish stalled or AI-built apps, with code, accounts, data, and customers in the client's name. Based in Fort Myers, Southwest Florida, and available to work remotely. No public walk-in address is listed.
 
 ## Services and guidance
 - [AI app development for small businesses](https://www.swingarmstudios.com/ai-app-development-small-business/) — useful workflows, scoped first versions, human review.

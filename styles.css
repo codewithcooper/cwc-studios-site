@@ -1072,7 +1072,7 @@ body{overflow-x:clip}
 
 .hero-title{font-size:clamp(3.4rem,5.2vw,4.9rem);line-height:.98}
 .hero-visual .phone-visit{opacity:1;transform:translate(-50%,0)}
-.hero-visual .phone-back .phone-visit{bottom:auto;top:14px}
+.hero-visual .phone-back .phone-visit{bottom:auto;top:14px;left:14px;right:auto;transform:none}
 /* Proof by type: SaaS, app, website, pilot. */
 #proof .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #proof .proof-grid .proof-card:nth-child(-n+3){border-top:3px solid #ff8a3d}
