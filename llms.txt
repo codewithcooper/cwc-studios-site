@@ -1,6 +1,6 @@
 # Swing Arm Studios
 
-> Swing Arm Studios is part of Convergent Consulting Group, LLC. Brian Cooper builds AI-assisted apps, custom websites and practical launch support. Based in Fort Myers, Southwest Florida, and available to work remotely. No public walk-in address is listed.
+> Swing Arm Studios is part of Convergent Consulting Group, LLC. Brian Cooper personally helps small businesses and founders finish stalled or AI-built apps or build the first version, with code, accounts, data, and customers in the client's name. Based in Fort Myers, Southwest Florida, and available to work remotely. No public walk-in address is listed.
 
 ## Services and guidance
 - [AI app development for small businesses](https://www.swingarmstudios.com/ai-app-development-small-business/) — useful workflows, scoped first versions, human review.
@@ -10,16 +10,16 @@
 - [Kajabi setup, church and ministry apps](https://www.swingarmstudios.com/kajabi-and-ministry-apps/) — course, content and ministry workflows.
 - [App and website maintenance and care](https://www.swingarmstudios.com/app-maintenance-and-care/) — updates, fixes and scoped small improvements after launch.
 
-## Verified project status as described on the site (December 2026)
-- Project 3|26: live on Apple App Store and Google Play with paying subscribers: https://project326.io/
-- Dawn Conwell Studios: online store live at https://dawnconwellart.com/ and iOS app launched December 10, 2026: https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046. Google Play in progress.
-- InSeason: in development for a January 2027 soccer pilot; not yet launched.
+## Verified project status as described on the site
+- Project 3|26 (Brian's own product): live on Apple App Store and Google Play with paying subscribers; accounts, payments, and store submission in the live product: https://project326.io/
+- Dawn Conwell Studios (client work): online store live at https://dawnconwellart.com/ and iOS app launched December 10, 2026: https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046. Google Play in progress.
+- InSeason (co-built pilot): in development for a January 2027 soccer pilot; not launched. https://www.inseasonathlete.com/
 
-## December 2026 starting rates
-- Existing-build review: $300.
-- New builds: from $1,999, with final price depending on scope.
+## Starting prices
+- Existing-build review: $300 for what works, what is broken, what launch requires, and a fixed quote to finish.
+- New builds: from $1,999 for the smallest useful scoped build in quoted milestones under the client's accounts, including Apple App Store and Google Play submission. Final price and timeline are confirmed in writing after a scope call, before work starts. Payment, app-store, and AI costs are extra.
 - Ongoing care: from $60 per month, with coverage agreed in writing.
-- January 2027 pricing has not been set.
+- No work starts until scope, final price, and timeline are agreed in writing.
 
 ## Contact
 [Contact Swing Arm Studios](https://www.swingarmstudios.com/#contact). Online form delivery may require configuration; an email-draft fallback is available.
